@@ -1,0 +1,16 @@
+torch
+transformers
+peft
+trl
+bitsandbytes
+accelerate
+datasets
+sentence-transformers
+chromadb
+wandb
+gradio
+fastapi
+uvicorn
+pytest
+ruff
+black
