@@ -10,7 +10,9 @@ build/
 .ruff_cache/
 wandb/
 chroma_db/
-data/
+data/raw/*
+!data/raw/.gitkeep
+results/*.json
 models/
 checkpoints/
 *.safetensors
