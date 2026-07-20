@@ -11,6 +11,9 @@ wandb
 gradio
 fastapi
 uvicorn
+requests
+tenacity
 pytest
+responses
 ruff
 black
