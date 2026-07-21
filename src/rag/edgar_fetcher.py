@@ -17,6 +17,7 @@ from tenacity import (
 DEFAULT_USER_AGENT = "FinSight-Research/0.1 (contact: set SEC_USER_AGENT)"
 TICKERS_URL = "https://www.sec.gov/files/company_tickers.json"
 SUBMISSIONS_URL = "https://data.sec.gov/submissions/CIK{cik:010d}.json"
+SUBMISSIONS_PAGE_URL = "https://data.sec.gov/submissions/{name}"
 ARCHIVE_DOC_URL = (
     "https://www.sec.gov/Archives/edgar/data/{cik}/{accession_nodashes}/{document}"
 )
@@ -66,6 +67,49 @@ def _headers() -> dict[str, str]:
 
 class _RetryableStatus(Exception):
     pass
+
+
+def _filter_filings(
+    page: dict,
+    cik: int,
+    ticker: str,
+    form_type: str,
+    year: int | None,
+) -> list[dict[str, str]]:
+    results: list[dict[str, str]] = []
+    for form, accession, document, filing_date in zip(
+        page.get("form", []),
+        page.get("accessionNumber", []),
+        page.get("primaryDocument", []),
+        page.get("filingDate", []),
+    ):
+        if form != form_type:
+            continue
+        if year is not None and not filing_date.startswith(str(year)):
+            continue
+        results.append(
+            {
+                "cik": str(cik),
+                "ticker": ticker.upper(),
+                "form_type": form,
+                "accession": accession,
+                "primary_document": document,
+                "filing_date": filing_date,
+            }
+        )
+    return results
+
+
+def _page_may_contain_year(entry: dict, year: int | None) -> bool:
+    if year is None:
+        return True
+    filing_from = entry.get("filingFrom")
+    filing_to = entry.get("filingTo")
+    if filing_from and year < int(filing_from[:4]):
+        return False
+    if filing_to and year > int(filing_to[:4]):
+        return False
+    return True
 
 
 class EdgarFetcher:
@@ -127,29 +171,17 @@ class EdgarFetcher:
         cik = self._resolve_cik(ticker)
         response = self._request(SUBMISSIONS_URL.format(cik=cik))
         data = response.json()
-        recent = data["filings"]["recent"]
-        forms = recent["form"]
-        accession_numbers = recent["accessionNumber"]
-        primary_documents = recent["primaryDocument"]
-        filing_dates = recent["filingDate"]
+        filings = data["filings"]
+        results = _filter_filings(filings["recent"], cik, ticker, form_type, year)
 
-        results: list[dict[str, str]] = []
-        for form, accession, document, filing_date in zip(
-            forms, accession_numbers, primary_documents, filing_dates
-        ):
-            if form != form_type:
+        for entry in filings.get("files") or []:
+            if not _page_may_contain_year(entry, year):
                 continue
-            if year is not None and not filing_date.startswith(str(year)):
-                continue
-            results.append(
-                {
-                    "cik": str(cik),
-                    "ticker": ticker.upper(),
-                    "form_type": form,
-                    "accession": accession,
-                    "primary_document": document,
-                    "filing_date": filing_date,
-                }
+            page_response = self._request(
+                SUBMISSIONS_PAGE_URL.format(name=entry["name"])
+            )
+            results.extend(
+                _filter_filings(page_response.json(), cik, ticker, form_type, year)
             )
         return results
 
