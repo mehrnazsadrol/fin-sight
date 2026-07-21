@@ -13,6 +13,7 @@ fastapi
 uvicorn
 requests
 tenacity
+pdfplumber
 pytest
 responses
 ruff

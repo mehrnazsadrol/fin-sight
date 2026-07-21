@@ -12,9 +12,11 @@ black==26.5.1
 brotli==1.2.0
 build==1.5.0
 certifi==2026.6.17
+cffi==2.1.0
 charset-normalizer==3.4.9
 chromadb==1.5.9
 click==8.4.2
+cryptography==49.0.0
 datasets==5.0.0
 dill==0.4.1
 durationpy==0.10
@@ -67,6 +69,8 @@ overrides==7.7.0
 packaging==26.2
 pandas==3.0.3
 pathspec==1.1.1
+pdfminer-six==20260107
+pdfplumber==0.11.10
 peft==0.19.1
 pillow==12.3.0
 platformdirs==4.10.1
@@ -76,11 +80,13 @@ protobuf==7.35.1
 psutil==7.2.2
 pyarrow==25.0.0
 pybase64==1.4.3
+pycparser==3.0
 pydantic==2.13.4
 pydantic-core==2.46.4
 pydantic-settings==2.14.2
 pydub==0.25.1
 pygments==2.20.0
+pypdfium2==5.12.1
 pypika==0.51.1
 pyproject-hooks==1.2.0
 pytest==9.1.1
