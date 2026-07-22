@@ -1,0 +1,1098 @@
+{
+  "documents": [
+    {
+      "chunk_count": 225,
+      "document": "1018724_000101872422000005_amzn-20211231",
+      "form": "10-K",
+      "fy": "2021",
+      "source_set": "corpus",
+      "ticker": "AMZN"
+    },
+    {
+      "chunk_count": 238,
+      "document": "1018724_000101872423000004_amzn-20221231",
+      "form": "10-K",
+      "fy": "2022",
+      "source_set": "corpus",
+      "ticker": "AMZN"
+    },
+    {
+      "chunk_count": 375,
+      "document": "12927_000001292722000010_ba-20211231",
+      "form": "10-K",
+      "fy": "2021",
+      "source_set": "corpus",
+      "ticker": "BA-PA"
+    },
+    {
+      "chunk_count": 265,
+      "document": "1403568_000155837023004581_ulta-20230128x10k",
+      "form": "10-K",
+      "fy": "2023",
+      "source_set": "corpus",
+      "ticker": "ULTA"
+    },
+    {
+      "chunk_count": 487,
+      "document": "1410636_000141063620000040_a12312019-awkx10kdocum",
+      "form": "10-K",
+      "fy": "2019",
+      "source_set": "corpus",
+      "ticker": "AWK"
+    },
+    {
+      "chunk_count": 489,
+      "document": "1410636_000141063621000101_awk-20201231",
+      "form": "10-K",
+      "fy": "2020",
+      "source_set": "corpus",
+      "ticker": "AWK"
+    },
+    {
+      "chunk_count": 500,
+      "document": "1410636_000141063622000048_awk-20211231",
+      "form": "10-K",
+      "fy": "2021",
+      "source_set": "corpus",
+      "ticker": "AWK"
+    },
+    {
+      "chunk_count": 940,
+      "document": "1637459_000163745919000049_form10-k2018",
+      "form": "10-K",
+      "fy": "2018",
+      "source_set": "corpus",
+      "ticker": "KHC"
+    },
+    {
+      "chunk_count": 360,
+      "document": "1748790_000174879020000025_amcr-20200630",
+      "form": "10-K",
+      "fy": "2020",
+      "source_set": "corpus",
+      "ticker": "AMCCF"
+    },
+    {
+      "chunk_count": 314,
+      "document": "1748790_000174879022000024_amcr-20220630",
+      "form": "10-K",
+      "fy": "2022",
+      "source_set": "corpus",
+      "ticker": "AMCCF"
+    },
+    {
+      "chunk_count": 314,
+      "document": "1748790_000174879023000030_amcr-20230630",
+      "form": "10-K",
+      "fy": "2023",
+      "source_set": "corpus",
+      "ticker": "AMCCF"
+    },
+    {
+      "chunk_count": 417,
+      "document": "200406_000020040622000022_jnj-20220102",
+      "form": "10-K",
+      "fy": "2022",
+      "source_set": "corpus",
+      "ticker": "JNJ"
+    },
+    {
+      "chunk_count": 423,
+      "document": "200406_000020040623000016_jnj-20230101",
+      "form": "10-K",
+      "fy": "2023",
+      "source_set": "corpus",
+      "ticker": "JNJ"
+    },
+    {
+      "chunk_count": 532,
+      "document": "21344_000002134421000008_ko-20201231",
+      "form": "10-K",
+      "fy": "2020",
+      "source_set": "corpus",
+      "ticker": "KO"
+    },
+    {
+      "chunk_count": 507,
+      "document": "21344_000002134422000009_ko-20211231",
+      "form": "10-K",
+      "fy": "2021",
+      "source_set": "corpus",
+      "ticker": "KO"
+    },
+    {
+      "chunk_count": 402,
+      "document": "24741_000143774922003247_glw20211231_10k",
+      "form": "10-K",
+      "fy": "2021",
+      "source_set": "corpus",
+      "ticker": "GLW"
+    },
+    {
+      "chunk_count": 286,
+      "document": "2488_000000248822000016_amd-20211225",
+      "form": "10-K",
+      "fy": "2021",
+      "source_set": "corpus",
+      "ticker": "AMD"
+    },
+    {
+      "chunk_count": 334,
+      "document": "320187_000032018718000142_nke-5312018x10k",
+      "form": "10-K",
+      "fy": "2018",
+      "source_set": "corpus",
+      "ticker": "NKE"
+    },
+    {
+      "chunk_count": 319,
+      "document": "320187_000032018719000051_nke-531201910k",
+      "form": "10-K",
+      "fy": "2019",
+      "source_set": "corpus",
+      "ticker": "NKE"
+    },
+    {
+      "chunk_count": 343,
+      "document": "320187_000032018721000028_nke-20210531",
+      "form": "10-K",
+      "fy": "2021",
+      "source_set": "corpus",
+      "ticker": "NKE"
+    },
+    {
+      "chunk_count": 322,
+      "document": "320187_000032018723000039_nke-20230531",
+      "form": "10-K",
+      "fy": "2023",
+      "source_set": "corpus",
+      "ticker": "NKE"
+    },
+    {
+      "chunk_count": 197,
+      "document": "320193_000032019322000108_aapl-20220924",
+      "form": "10-K",
+      "fy": "2022",
+      "source_set": "corpus",
+      "ticker": "AAPL"
+    },
+    {
+      "chunk_count": 188,
+      "document": "320193_000032019323000106_aapl-20230930",
+      "form": "10-K",
+      "fy": "2023",
+      "source_set": "corpus",
+      "ticker": "AAPL"
+    },
+    {
+      "chunk_count": 462,
+      "document": "3M_2018_10K",
+      "form": "10-K",
+      "fy": "2018",
+      "source_set": "eval",
+      "ticker": "3M"
+    },
+    {
+      "chunk_count": 688,
+      "document": "3M_2022_10K",
+      "form": "10-K",
+      "fy": "2022",
+      "source_set": "eval",
+      "ticker": "3M"
+    },
+    {
+      "chunk_count": 273,
+      "document": "3M_2023Q2_10Q",
+      "form": "10-Q",
+      "fy": "2023Q2",
+      "source_set": "eval",
+      "ticker": "3M"
+    },
+    {
+      "chunk_count": 378,
+      "document": "40704_000119312519184675_d725716d10k",
+      "form": "10-K",
+      "fy": "2019",
+      "source_set": "corpus",
+      "ticker": "GIS"
+    },
+    {
+      "chunk_count": 349,
+      "document": "40704_000119312520186469_d89717d10k",
+      "form": "10-K",
+      "fy": "2020",
+      "source_set": "corpus",
+      "ticker": "GIS"
+    },
+    {
+      "chunk_count": 406,
+      "document": "40704_000119312522185257_d313744d10k",
+      "form": "10-K",
+      "fy": "2022",
+      "source_set": "corpus",
+      "ticker": "GIS"
+    },
+    {
+      "chunk_count": 521,
+      "document": "4962_000000496222000008_axp-20211231",
+      "form": "10-K",
+      "fy": "2021",
+      "source_set": "corpus",
+      "ticker": "AXP"
+    },
+    {
+      "chunk_count": 626,
+      "document": "64803_000006480322000008_cvs-20211231",
+      "form": "10-K",
+      "fy": "2021",
+      "source_set": "corpus",
+      "ticker": "CVS"
+    },
+    {
+      "chunk_count": 169,
+      "document": "64803_000155837018000707_cvs-20171231x10k",
+      "form": "10-K",
+      "fy": "2017",
+      "source_set": "corpus",
+      "ticker": "CVS"
+    },
+    {
+      "chunk_count": 474,
+      "document": "66740_000006674022000010_mmm-20211231",
+      "form": "10-K",
+      "fy": "2021",
+      "source_set": "corpus",
+      "ticker": "MMM"
+    },
+    {
+      "chunk_count": 481,
+      "document": "66740_000006674023000014_mmm-20221231",
+      "form": "10-K",
+      "fy": "2022",
+      "source_set": "corpus",
+      "ticker": "MMM"
+    },
+    {
+      "chunk_count": 490,
+      "document": "66740_000155837019000470_mmm-20181231x10k",
+      "form": "10-K",
+      "fy": "2018",
+      "source_set": "corpus",
+      "ticker": "MMM"
+    },
+    {
+      "chunk_count": 318,
+      "document": "764478_000076447817000008_bby-2017x10k",
+      "form": "10-K",
+      "fy": "2017",
+      "source_set": "corpus",
+      "ticker": "BBY"
+    },
+    {
+      "chunk_count": 316,
+      "document": "764478_000076447819000009_bby-2019x10k",
+      "form": "10-K",
+      "fy": "2019",
+      "source_set": "corpus",
+      "ticker": "BBY"
+    },
+    {
+      "chunk_count": 250,
+      "document": "764478_000076447823000006_bby-20230128x10k",
+      "form": "10-K",
+      "fy": "2023",
+      "source_set": "corpus",
+      "ticker": "BBY"
+    },
+    {
+      "chunk_count": 252,
+      "document": "764478_000076447824000010_bby-20240203x10k",
+      "form": "10-K",
+      "fy": "2024",
+      "source_set": "corpus",
+      "ticker": "BBY"
+    },
+    {
+      "chunk_count": 382,
+      "document": "77476_000007747621000007_pep-20201226",
+      "form": "10-K",
+      "fy": "2020",
+      "source_set": "corpus",
+      "ticker": "PEP"
+    },
+    {
+      "chunk_count": 379,
+      "document": "77476_000007747622000010_pep-20211225",
+      "form": "10-K",
+      "fy": "2021",
+      "source_set": "corpus",
+      "ticker": "PEP"
+    },
+    {
+      "chunk_count": 392,
+      "document": "77476_000007747623000007_pep-20221231",
+      "form": "10-K",
+      "fy": "2022",
+      "source_set": "corpus",
+      "ticker": "PEP"
+    },
+    {
+      "chunk_count": 600,
+      "document": "78003_000007800321000038_pfe-20201231",
+      "form": "10-K",
+      "fy": "2020",
+      "source_set": "corpus",
+      "ticker": "PFE"
+    },
+    {
+      "chunk_count": 573,
+      "document": "78003_000007800323000024_pfe-20221231",
+      "form": "10-K",
+      "fy": "2022",
+      "source_set": "corpus",
+      "ticker": "PFE"
+    },
+    {
+      "chunk_count": 301,
+      "document": "789019_000095017023035122_msft-20230630",
+      "form": "10-K",
+      "fy": "2023",
+      "source_set": "corpus",
+      "ticker": "MSFT"
+    },
+    {
+      "chunk_count": 306,
+      "document": "789019_000156459022026876_msft-10k_20220630",
+      "form": "10-K",
+      "fy": "2022",
+      "source_set": "corpus",
+      "ticker": "MSFT"
+    },
+    {
+      "chunk_count": 452,
+      "document": "789570_000078957022000005_mgm-20211231",
+      "form": "10-K",
+      "fy": "2021",
+      "source_set": "corpus",
+      "ticker": "MGM"
+    },
+    {
+      "chunk_count": 409,
+      "document": "789570_000078957023000008_mgm-20221231",
+      "form": "10-K",
+      "fy": "2022",
+      "source_set": "corpus",
+      "ticker": "MGM"
+    },
+    {
+      "chunk_count": 477,
+      "document": "789570_000156459020007393_mgm-10k_20191231",
+      "form": "10-K",
+      "fy": "2019",
+      "source_set": "corpus",
+      "ticker": "MGM"
+    },
+    {
+      "chunk_count": 306,
+      "document": "796343_000079634322000032_adbe-20211203",
+      "form": "10-K",
+      "fy": "2021",
+      "source_set": "corpus",
+      "ticker": "ADBE"
+    },
+    {
+      "chunk_count": 745,
+      "document": "874761_000087476122000022_aes-20211231",
+      "form": "10-K",
+      "fy": "2021",
+      "source_set": "corpus",
+      "ticker": "AES"
+    },
+    {
+      "chunk_count": 190,
+      "document": "909832_000090983221000014_cost-20210829",
+      "form": "10-K",
+      "fy": "2021",
+      "source_set": "corpus",
+      "ticker": "COST"
+    },
+    {
+      "chunk_count": 398,
+      "document": "936468_000093646820000016_lmtq4201910k",
+      "form": "10-K",
+      "fy": "2019",
+      "source_set": "corpus",
+      "ticker": "LMT"
+    },
+    {
+      "chunk_count": 411,
+      "document": "936468_000093646821000013_lmt-20201231",
+      "form": "10-K",
+      "fy": "2020",
+      "source_set": "corpus",
+      "ticker": "LMT"
+    },
+    {
+      "chunk_count": 403,
+      "document": "936468_000093646822000008_lmt-20211231",
+      "form": "10-K",
+      "fy": "2021",
+      "source_set": "corpus",
+      "ticker": "LMT"
+    },
+    {
+      "chunk_count": 459,
+      "document": "ACTIVISIONBLIZZARD_2019_10K",
+      "form": "10-K",
+      "fy": "2019",
+      "source_set": "eval",
+      "ticker": "ACTIVISIONBLIZZARD"
+    },
+    {
+      "chunk_count": 341,
+      "document": "ADOBE_2015_10K",
+      "form": "10-K",
+      "fy": "2015",
+      "source_set": "eval",
+      "ticker": "ADOBE"
+    },
+    {
+      "chunk_count": 310,
+      "document": "ADOBE_2016_10K",
+      "form": "10-K",
+      "fy": "2016",
+      "source_set": "eval",
+      "ticker": "ADOBE"
+    },
+    {
+      "chunk_count": 304,
+      "document": "ADOBE_2017_10K",
+      "form": "10-K",
+      "fy": "2017",
+      "source_set": "eval",
+      "ticker": "ADOBE"
+    },
+    {
+      "chunk_count": 263,
+      "document": "ADOBE_2022_10K",
+      "form": "10-K",
+      "fy": "2022",
+      "source_set": "eval",
+      "ticker": "ADOBE"
+    },
+    {
+      "chunk_count": 708,
+      "document": "AES_2022_10K",
+      "form": "10-K",
+      "fy": "2022",
+      "source_set": "eval",
+      "ticker": "AES"
+    },
+    {
+      "chunk_count": 234,
+      "document": "AMAZON_2017_10K",
+      "form": "10-K",
+      "fy": "2017",
+      "source_set": "eval",
+      "ticker": "AMAZON"
+    },
+    {
+      "chunk_count": 222,
+      "document": "AMAZON_2019_10K",
+      "form": "10-K",
+      "fy": "2019",
+      "source_set": "eval",
+      "ticker": "AMAZON"
+    },
+    {
+      "chunk_count": 449,
+      "document": "AMCOR_2020_10K",
+      "form": "10-K",
+      "fy": "2020",
+      "source_set": "eval",
+      "ticker": "AMCOR"
+    },
+    {
+      "chunk_count": 23,
+      "document": "AMCOR_2022_8K_dated-2022-07-01",
+      "form": "8-K",
+      "fy": "2022",
+      "source_set": "eval",
+      "ticker": "AMCOR"
+    },
+    {
+      "chunk_count": 99,
+      "document": "AMCOR_2023Q2_10Q",
+      "form": "10-Q",
+      "fy": "2023Q2",
+      "source_set": "eval",
+      "ticker": "AMCOR"
+    },
+    {
+      "chunk_count": 45,
+      "document": "AMCOR_2023Q4_EARNINGS",
+      "form": "EARNINGS",
+      "fy": "2023Q4",
+      "source_set": "eval",
+      "ticker": "AMCOR"
+    },
+    {
+      "chunk_count": 366,
+      "document": "AMCOR_2023_10K",
+      "form": "10-K",
+      "fy": "2023",
+      "source_set": "eval",
+      "ticker": "AMCOR"
+    },
+    {
+      "chunk_count": 557,
+      "document": "AMD_2015_10K",
+      "form": "10-K",
+      "fy": "2015",
+      "source_set": "eval",
+      "ticker": "AMD"
+    },
+    {
+      "chunk_count": 307,
+      "document": "AMD_2022_10K",
+      "form": "10-K",
+      "fy": "2022",
+      "source_set": "eval",
+      "ticker": "AMD"
+    },
+    {
+      "chunk_count": 618,
+      "document": "AMERICANEXPRESS_2022_10K",
+      "form": "10-K",
+      "fy": "2022",
+      "source_set": "eval",
+      "ticker": "AMERICANEXPRESS"
+    },
+    {
+      "chunk_count": 449,
+      "document": "AMERICANWATERWORKS_2020_10K",
+      "form": "10-K",
+      "fy": "2020",
+      "source_set": "eval",
+      "ticker": "AMERICANWATERWORKS"
+    },
+    {
+      "chunk_count": 486,
+      "document": "AMERICANWATERWORKS_2021_10K",
+      "form": "10-K",
+      "fy": "2021",
+      "source_set": "eval",
+      "ticker": "AMERICANWATERWORKS"
+    },
+    {
+      "chunk_count": 755,
+      "document": "AMERICANWATERWORKS_2022_10K",
+      "form": "10-K",
+      "fy": "2022",
+      "source_set": "eval",
+      "ticker": "AMERICANWATERWORKS"
+    },
+    {
+      "chunk_count": 275,
+      "document": "BESTBUY_2017_10K",
+      "form": "10-K",
+      "fy": "2017",
+      "source_set": "eval",
+      "ticker": "BESTBUY"
+    },
+    {
+      "chunk_count": 274,
+      "document": "BESTBUY_2019_10K",
+      "form": "10-K",
+      "fy": "2019",
+      "source_set": "eval",
+      "ticker": "BESTBUY"
+    },
+    {
+      "chunk_count": 223,
+      "document": "BESTBUY_2023_10K",
+      "form": "10-K",
+      "fy": "2023",
+      "source_set": "eval",
+      "ticker": "BESTBUY"
+    },
+    {
+      "chunk_count": 80,
+      "document": "BESTBUY_2024Q2_10Q",
+      "form": "10-Q",
+      "fy": "2024Q2",
+      "source_set": "eval",
+      "ticker": "BESTBUY"
+    },
+    {
+      "chunk_count": 299,
+      "document": "BLOCK_2016_10K",
+      "form": "10-K",
+      "fy": "2016",
+      "source_set": "eval",
+      "ticker": "BLOCK"
+    },
+    {
+      "chunk_count": 413,
+      "document": "BLOCK_2020_10K",
+      "form": "10-K",
+      "fy": "2020",
+      "source_set": "eval",
+      "ticker": "BLOCK"
+    },
+    {
+      "chunk_count": 304,
+      "document": "BOEING_2018_10K",
+      "form": "10-K",
+      "fy": "2018",
+      "source_set": "eval",
+      "ticker": "BOEING"
+    },
+    {
+      "chunk_count": 398,
+      "document": "BOEING_2022_10K",
+      "form": "10-K",
+      "fy": "2022",
+      "source_set": "eval",
+      "ticker": "BOEING"
+    },
+    {
+      "chunk_count": 565,
+      "document": "COCACOLA_2017_10K",
+      "form": "10-K",
+      "fy": "2017",
+      "source_set": "eval",
+      "ticker": "COCACOLA"
+    },
+    {
+      "chunk_count": 525,
+      "document": "COCACOLA_2021_10K",
+      "form": "10-K",
+      "fy": "2021",
+      "source_set": "eval",
+      "ticker": "COCACOLA"
+    },
+    {
+      "chunk_count": 503,
+      "document": "COCACOLA_2022_10K",
+      "form": "10-K",
+      "fy": "2022",
+      "source_set": "eval",
+      "ticker": "COCACOLA"
+    },
+    {
+      "chunk_count": 335,
+      "document": "CORNING_2020_10K",
+      "form": "10-K",
+      "fy": "2020",
+      "source_set": "eval",
+      "ticker": "CORNING"
+    },
+    {
+      "chunk_count": 325,
+      "document": "CORNING_2021_10K",
+      "form": "10-K",
+      "fy": "2021",
+      "source_set": "eval",
+      "ticker": "CORNING"
+    },
+    {
+      "chunk_count": 365,
+      "document": "CORNING_2022_10K",
+      "form": "10-K",
+      "fy": "2022",
+      "source_set": "eval",
+      "ticker": "CORNING"
+    },
+    {
+      "chunk_count": 177,
+      "document": "COSTCO_2021_10K",
+      "form": "10-K",
+      "fy": "2021",
+      "source_set": "eval",
+      "ticker": "COSTCO"
+    },
+    {
+      "chunk_count": 1043,
+      "document": "CVSHEALTH_2018_10K",
+      "form": "10-K",
+      "fy": "2018",
+      "source_set": "eval",
+      "ticker": "CVSHEALTH"
+    },
+    {
+      "chunk_count": 628,
+      "document": "CVSHEALTH_2022_10K",
+      "form": "10-K",
+      "fy": "2022",
+      "source_set": "eval",
+      "ticker": "CVSHEALTH"
+    },
+    {
+      "chunk_count": 6,
+      "document": "FOOTLOCKER_2022_8K_dated-2022-05-20",
+      "form": "8-K",
+      "fy": "2022",
+      "source_set": "eval",
+      "ticker": "FOOTLOCKER"
+    },
+    {
+      "chunk_count": 72,
+      "document": "FOOTLOCKER_2022_8K_dated_2022-08-19",
+      "form": "8-K",
+      "fy": "2022",
+      "source_set": "eval",
+      "ticker": "FOOTLOCKER"
+    },
+    {
+      "chunk_count": 410,
+      "document": "GENERALMILLS_2019_10K",
+      "form": "10-K",
+      "fy": "2019",
+      "source_set": "eval",
+      "ticker": "GENERALMILLS"
+    },
+    {
+      "chunk_count": 353,
+      "document": "GENERALMILLS_2020_10K",
+      "form": "10-K",
+      "fy": "2020",
+      "source_set": "eval",
+      "ticker": "GENERALMILLS"
+    },
+    {
+      "chunk_count": 327,
+      "document": "GENERALMILLS_2022_10K",
+      "form": "10-K",
+      "fy": "2022",
+      "source_set": "eval",
+      "ticker": "GENERALMILLS"
+    },
+    {
+      "chunk_count": 77,
+      "document": "JOHNSON_JOHNSON_2022Q4_EARNINGS",
+      "form": "EARNINGS",
+      "fy": "2022Q4",
+      "source_set": "eval",
+      "ticker": "JOHNSON_JOHNSON"
+    },
+    {
+      "chunk_count": 417,
+      "document": "JOHNSON_JOHNSON_2022_10K",
+      "form": "10-K",
+      "fy": "2022",
+      "source_set": "eval",
+      "ticker": "JOHNSON_JOHNSON"
+    },
+    {
+      "chunk_count": 76,
+      "document": "JOHNSON_JOHNSON_2023Q2_EARNINGS",
+      "form": "EARNINGS",
+      "fy": "2023Q2",
+      "source_set": "eval",
+      "ticker": "JOHNSON_JOHNSON"
+    },
+    {
+      "chunk_count": 66,
+      "document": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+      "form": "8-K",
+      "fy": "2023",
+      "source_set": "eval",
+      "ticker": "JOHNSON_JOHNSON"
+    },
+    {
+      "chunk_count": 557,
+      "document": "JPMORGAN_2021Q1_10Q",
+      "form": "10-Q",
+      "fy": "2021Q1",
+      "source_set": "eval",
+      "ticker": "JPMORGAN"
+    },
+    {
+      "chunk_count": 622,
+      "document": "JPMORGAN_2022Q2_10Q",
+      "form": "10-Q",
+      "fy": "2022Q2",
+      "source_set": "eval",
+      "ticker": "JPMORGAN"
+    },
+    {
+      "chunk_count": 1259,
+      "document": "JPMORGAN_2022_10K",
+      "form": "10-K",
+      "fy": "2022",
+      "source_set": "eval",
+      "ticker": "JPMORGAN"
+    },
+    {
+      "chunk_count": 702,
+      "document": "JPMORGAN_2023Q2_10Q",
+      "form": "10-Q",
+      "fy": "2023Q2",
+      "source_set": "eval",
+      "ticker": "JPMORGAN"
+    },
+    {
+      "chunk_count": 437,
+      "document": "KRAFTHEINZ_2019_10K",
+      "form": "10-K",
+      "fy": "2019",
+      "source_set": "eval",
+      "ticker": "KRAFTHEINZ"
+    },
+    {
+      "chunk_count": 387,
+      "document": "LOCKHEEDMARTIN_2020_10K",
+      "form": "10-K",
+      "fy": "2020",
+      "source_set": "eval",
+      "ticker": "LOCKHEEDMARTIN"
+    },
+    {
+      "chunk_count": 392,
+      "document": "LOCKHEEDMARTIN_2021_10K",
+      "form": "10-K",
+      "fy": "2021",
+      "source_set": "eval",
+      "ticker": "LOCKHEEDMARTIN"
+    },
+    {
+      "chunk_count": 386,
+      "document": "LOCKHEEDMARTIN_2022_10K",
+      "form": "10-K",
+      "fy": "2022",
+      "source_set": "eval",
+      "ticker": "LOCKHEEDMARTIN"
+    },
+    {
+      "chunk_count": 544,
+      "document": "MGMRESORTS_2018_10K",
+      "form": "10-K",
+      "fy": "2018",
+      "source_set": "eval",
+      "ticker": "MGMRESORTS"
+    },
+    {
+      "chunk_count": 458,
+      "document": "MGMRESORTS_2020_10K",
+      "form": "10-K",
+      "fy": "2020",
+      "source_set": "eval",
+      "ticker": "MGMRESORTS"
+    },
+    {
+      "chunk_count": 52,
+      "document": "MGMRESORTS_2022Q4_EARNINGS",
+      "form": "EARNINGS",
+      "fy": "2022Q4",
+      "source_set": "eval",
+      "ticker": "MGMRESORTS"
+    },
+    {
+      "chunk_count": 543,
+      "document": "MGMRESORTS_2022_10K",
+      "form": "10-K",
+      "fy": "2022",
+      "source_set": "eval",
+      "ticker": "MGMRESORTS"
+    },
+    {
+      "chunk_count": 156,
+      "document": "MGMRESORTS_2023Q2_10Q",
+      "form": "10-Q",
+      "fy": "2023Q2",
+      "source_set": "eval",
+      "ticker": "MGMRESORTS"
+    },
+    {
+      "chunk_count": 304,
+      "document": "MICROSOFT_2016_10K",
+      "form": "10-K",
+      "fy": "2016",
+      "source_set": "eval",
+      "ticker": "MICROSOFT"
+    },
+    {
+      "chunk_count": 260,
+      "document": "MICROSOFT_2023_10K",
+      "form": "10-K",
+      "fy": "2023",
+      "source_set": "eval",
+      "ticker": "MICROSOFT"
+    },
+    {
+      "chunk_count": 183,
+      "document": "NETFLIX_2015_10K",
+      "form": "10-K",
+      "fy": "2015",
+      "source_set": "eval",
+      "ticker": "NETFLIX"
+    },
+    {
+      "chunk_count": 187,
+      "document": "NETFLIX_2017_10K",
+      "form": "10-K",
+      "fy": "2017",
+      "source_set": "eval",
+      "ticker": "NETFLIX"
+    },
+    {
+      "chunk_count": 305,
+      "document": "NIKE_2018_10K",
+      "form": "10-K",
+      "fy": "2018",
+      "source_set": "eval",
+      "ticker": "NIKE"
+    },
+    {
+      "chunk_count": 294,
+      "document": "NIKE_2019_10K",
+      "form": "10-K",
+      "fy": "2019",
+      "source_set": "eval",
+      "ticker": "NIKE"
+    },
+    {
+      "chunk_count": 313,
+      "document": "NIKE_2021_10K",
+      "form": "10-K",
+      "fy": "2021",
+      "source_set": "eval",
+      "ticker": "NIKE"
+    },
+    {
+      "chunk_count": 294,
+      "document": "NIKE_2023_10K",
+      "form": "10-K",
+      "fy": "2023",
+      "source_set": "eval",
+      "ticker": "NIKE"
+    },
+    {
+      "chunk_count": 360,
+      "document": "PAYPAL_2022_10K",
+      "form": "10-K",
+      "fy": "2022",
+      "source_set": "eval",
+      "ticker": "PAYPAL"
+    },
+    {
+      "chunk_count": 878,
+      "document": "PEPSICO_2021_10K",
+      "form": "10-K",
+      "fy": "2021",
+      "source_set": "eval",
+      "ticker": "PEPSICO"
+    },
+    {
+      "chunk_count": 909,
+      "document": "PEPSICO_2022_10K",
+      "form": "10-K",
+      "fy": "2022",
+      "source_set": "eval",
+      "ticker": "PEPSICO"
+    },
+    {
+      "chunk_count": 37,
+      "document": "PEPSICO_2023Q1_EARNINGS",
+      "form": "EARNINGS",
+      "fy": "2023Q1",
+      "source_set": "eval",
+      "ticker": "PEPSICO"
+    },
+    {
+      "chunk_count": 8,
+      "document": "PEPSICO_2023_8K_dated-2023-05-05",
+      "form": "8-K",
+      "fy": "2023",
+      "source_set": "eval",
+      "ticker": "PEPSICO"
+    },
+    {
+      "chunk_count": 450,
+      "document": "PEPSICO_2023_8K_dated-2023-05-30",
+      "form": "8-K",
+      "fy": "2023",
+      "source_set": "eval",
+      "ticker": "PEPSICO"
+    },
+    {
+      "chunk_count": 549,
+      "document": "PFIZER_2021_10K",
+      "form": "10-K",
+      "fy": "2021",
+      "source_set": "eval",
+      "ticker": "PFIZER"
+    },
+    {
+      "chunk_count": 223,
+      "document": "Pfizer_2023Q2_10Q",
+      "form": "10-Q",
+      "fy": "2023Q2",
+      "source_set": "eval",
+      "ticker": "PFIZER"
+    },
+    {
+      "chunk_count": 24,
+      "document": "ULTABEAUTY_2023Q4_EARNINGS",
+      "form": "EARNINGS",
+      "fy": "2023Q4",
+      "source_set": "eval",
+      "ticker": "ULTABEAUTY"
+    },
+    {
+      "chunk_count": 248,
+      "document": "ULTABEAUTY_2023_10K",
+      "form": "10-K",
+      "fy": "2023",
+      "source_set": "eval",
+      "ticker": "ULTABEAUTY"
+    },
+    {
+      "chunk_count": 366,
+      "document": "VERIZON_2021_10K",
+      "form": "10-K",
+      "fy": "2021",
+      "source_set": "eval",
+      "ticker": "VERIZON"
+    },
+    {
+      "chunk_count": 366,
+      "document": "VERIZON_2022_10K",
+      "form": "10-K",
+      "fy": "2022",
+      "source_set": "eval",
+      "ticker": "VERIZON"
+    },
+    {
+      "chunk_count": 704,
+      "document": "WALMART_2018_10K",
+      "form": "10-K",
+      "fy": "2018",
+      "source_set": "eval",
+      "ticker": "WALMART"
+    },
+    {
+      "chunk_count": 360,
+      "document": "WALMART_2019_10K",
+      "form": "10-K",
+      "fy": "2019",
+      "source_set": "eval",
+      "ticker": "WALMART"
+    },
+    {
+      "chunk_count": 453,
+      "document": "WALMART_2020_10K",
+      "form": "10-K",
+      "fy": "2020",
+      "source_set": "eval",
+      "ticker": "WALMART"
+    }
+  ],
+  "totals": {
+    "chunks": 52055,
+    "corpus_chunks": 20531,
+    "documents": 136,
+    "eval_chunks": 31524
+  }
+}

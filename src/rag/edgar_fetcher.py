@@ -153,9 +153,12 @@ class EdgarFetcher:
                 f"{MAX_RETRIES} attempts."
             ) from exc
 
-    def _resolve_cik(self, ticker: str) -> int:
+    def fetch_company_tickers(self) -> dict:
         response = self._request(TICKERS_URL)
-        data = response.json()
+        return response.json()
+
+    def _resolve_cik(self, ticker: str) -> int:
+        data = self.fetch_company_tickers()
         target = ticker.upper()
         for entry in data.values():
             if entry["ticker"].upper() == target:
