@@ -316,3 +316,15 @@ def test_user_agent_header_present_on_paginated_page_requests(monkeypatch):
     assert (
         page_calls[0].request.headers["User-Agent"] == "Test Runner (test@example.com)"
     )
+
+
+@responses.activate
+def test_fetch_company_tickers_returns_parsed_payload(monkeypatch):
+    monkeypatch.setenv("SEC_USER_AGENT", "Test Runner (test@example.com)")
+    responses.add(responses.GET, TICKERS_URL, json=TICKERS_BODY, status=200)
+
+    fetcher = _fast_fetcher()
+    data = fetcher.fetch_company_tickers()
+
+    assert data == TICKERS_BODY
+    assert data["0"]["ticker"] == "AAPL"
