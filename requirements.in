@@ -14,6 +14,7 @@ uvicorn
 requests
 tenacity
 pdfplumber
+beautifulsoup4
 pytest
 responses
 ruff
