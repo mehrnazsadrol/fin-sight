@@ -39,7 +39,7 @@ pip install -r requirements.lock
 
 ## Evaluation
 
-Built before training. 4-cell ablation (base / fine-tuned × no-RAG / RAG) on FinanceBench, which is held-out eval only — zero training examples from it. Primary metric is numerical-correctness rate; all numbers reported with bootstrap 95% CIs; retrieval quality (Recall@k / NDCG) reported separately from generation quality.
+Built before training. 4-cell ablation (base / fine-tuned × no-RAG / RAG) on FinanceBench, which is held-out eval only — zero training examples from it. Primary metric is binary LLM-judge correctness across all 150 questions (the only metric with full coverage, since ~35% of gold answers are numeric); numerical-correctness rate on the numeric stratum (~52 questions) is secondary. All numbers reported with bootstrap 95% CIs on the paired per-question difference; retrieval quality (Recall@k / NDCG) reported separately from generation quality.
 
 ## Project roadmap
 

@@ -45,6 +45,7 @@ CHROMA_METADATA_KEYS = (
 )
 
 _PERIOD = re.compile(r"^\d{4}(?:Q\d)?$")
+_DATED = re.compile(r"dated[-_](\d{4}-\d{2}-\d{2})")
 _YEAR = re.compile(r"(?:19|20)\d{2}")
 _TEN_Q = re.compile(r"10[-_]?q", re.IGNORECASE)
 _FORM_MAP = {"10K": "10-K", "10Q": "10-Q", "8K": "8-K"}
@@ -107,6 +108,9 @@ def parse_eval_doc_name(doc_name: str) -> tuple[str, str, str]:
         raise ValueError(f"Cannot parse FinanceBench doc_name {doc_name!r}.")
     ticker = "_".join(parts[:period_index]).upper()
     fy = parts[period_index]
+    dated = _DATED.search(doc_name)
+    if dated:
+        fy = dated.group(1)
     form_token = parts[period_index + 1] if period_index + 1 < len(parts) else ""
     return ticker, fy, _normalize_form(form_token)
 
@@ -114,7 +118,7 @@ def parse_eval_doc_name(doc_name: str) -> tuple[str, str, str]:
 def build_cik_ticker_map(raw: Mapping[str, Any]) -> dict[str, str]:
     mapping: dict[str, str] = {}
     for entry in raw.values():
-        mapping[str(int(entry["cik_str"]))] = str(entry["ticker"]).upper()
+        mapping.setdefault(str(int(entry["cik_str"])), str(entry["ticker"]).upper())
     return mapping
 
 

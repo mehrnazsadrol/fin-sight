@@ -116,9 +116,17 @@ def test_parse_eval_doc_name_variants() -> None:
     )
     assert parse_eval_doc_name("AMCOR_2022_8K_dated-2022-07-01") == (
         "AMCOR",
-        "2022",
+        "2022-07-01",
         "8-K",
     )
+
+
+def test_parse_eval_doc_name_dated_8ks_get_distinct_fy() -> None:
+    first = parse_eval_doc_name("PEPSICO_2023_8K_dated-2023-05-05")
+    second = parse_eval_doc_name("PEPSICO_2023_8K_dated-2023-05-30")
+    assert first == ("PEPSICO", "2023-05-05", "8-K")
+    assert second == ("PEPSICO", "2023-05-30", "8-K")
+    assert first[1] != second[1]
 
 
 def test_parse_eval_doc_name_rejects_missing_period() -> None:
@@ -185,6 +193,14 @@ def test_build_cik_ticker_map_inverts_sec_payload() -> None:
         "1": {"cik_str": 40704, "ticker": "DD", "title": "DuPont"},
     }
     assert build_cik_ticker_map(raw) == {"320193": "AAPL", "40704": "DD"}
+
+
+def test_build_cik_ticker_map_keeps_primary_ticker_for_multiclass_cik() -> None:
+    raw = {
+        "0": {"cik_str": 12927, "ticker": "BA", "title": "Boeing"},
+        "1": {"cik_str": 12927, "ticker": "BA-PA", "title": "Boeing pref"},
+    }
+    assert build_cik_ticker_map(raw) == {"12927": "BA"}
 
 
 def test_load_cik_ticker_map_reads_cache_offline(tmp_path: Path) -> None:
@@ -290,7 +306,7 @@ def test_eval_docs_with_colliding_ticker_fy_get_distinct_chroma_ids(
     assert len(documents) == 2
     chunk_ids_a = {chunk["chunk_id"] for chunk in documents[0].chunks}
     chunk_ids_b = {chunk["chunk_id"] for chunk in documents[1].chunks}
-    assert chunk_ids_a & chunk_ids_b
+    assert not (chunk_ids_a & chunk_ids_b)
     all_chroma_ids = [
         chunk["chroma_id"] for document in documents for chunk in document.chunks
     ]
