@@ -22,7 +22,7 @@
       "form": "10-K",
       "fy": "2021",
       "source_set": "corpus",
-      "ticker": "BA-PA"
+      "ticker": "BA"
     },
     {
       "chunk_count": 265,
@@ -70,7 +70,7 @@
       "form": "10-K",
       "fy": "2020",
       "source_set": "corpus",
-      "ticker": "AMCCF"
+      "ticker": "AMCR"
     },
     {
       "chunk_count": 314,
@@ -78,7 +78,7 @@
       "form": "10-K",
       "fy": "2022",
       "source_set": "corpus",
-      "ticker": "AMCCF"
+      "ticker": "AMCR"
     },
     {
       "chunk_count": 314,
@@ -86,7 +86,7 @@
       "form": "10-K",
       "fy": "2023",
       "source_set": "corpus",
-      "ticker": "AMCCF"
+      "ticker": "AMCR"
     },
     {
       "chunk_count": 417,
@@ -516,7 +516,7 @@
       "chunk_count": 23,
       "document": "AMCOR_2022_8K_dated-2022-07-01",
       "form": "8-K",
-      "fy": "2022",
+      "fy": "2022-07-01",
       "source_set": "eval",
       "ticker": "AMCOR"
     },
@@ -732,7 +732,7 @@
       "chunk_count": 6,
       "document": "FOOTLOCKER_2022_8K_dated-2022-05-20",
       "form": "8-K",
-      "fy": "2022",
+      "fy": "2022-05-20",
       "source_set": "eval",
       "ticker": "FOOTLOCKER"
     },
@@ -740,7 +740,7 @@
       "chunk_count": 72,
       "document": "FOOTLOCKER_2022_8K_dated_2022-08-19",
       "form": "8-K",
-      "fy": "2022",
+      "fy": "2022-08-19",
       "source_set": "eval",
       "ticker": "FOOTLOCKER"
     },
@@ -796,7 +796,7 @@
       "chunk_count": 66,
       "document": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
       "form": "8-K",
-      "fy": "2023",
+      "fy": "2023-08-30",
       "source_set": "eval",
       "ticker": "JOHNSON_JOHNSON"
     },
@@ -1004,7 +1004,7 @@
       "chunk_count": 8,
       "document": "PEPSICO_2023_8K_dated-2023-05-05",
       "form": "8-K",
-      "fy": "2023",
+      "fy": "2023-05-05",
       "source_set": "eval",
       "ticker": "PEPSICO"
     },
@@ -1012,7 +1012,7 @@
       "chunk_count": 450,
       "document": "PEPSICO_2023_8K_dated-2023-05-30",
       "form": "8-K",
-      "fy": "2023",
+      "fy": "2023-05-30",
       "source_set": "eval",
       "ticker": "PEPSICO"
     },
