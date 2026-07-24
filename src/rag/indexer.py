@@ -20,13 +20,12 @@ from src.rag.parser import (
     UnsupportedDocumentError,
     parse_document,
 )
-from src.utils.seed import set_seed
+from src.utils.seed import DEFAULT_SEED, set_seed
 
 DEFAULT_RAW_DIR = "data/raw"
 DEFAULT_DB_PATH = "data/chroma_db"
 DEFAULT_MANIFEST = "data/index_manifest.json"
 DEFAULT_TICKERS_CACHE = "data/company_tickers.json"
-DEFAULT_SEED = 42
 
 COLLECTION_NAME = "finsight_filings"
 COLLECTION_METADATA = {"hnsw:space": "cosine"}
