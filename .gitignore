@@ -12,6 +12,8 @@ wandb/
 chroma_db/
 data/raw/*
 !data/raw/.gitkeep
+data/finqa_train_clean.jsonl
+data/finqa_train_raw.json
 results/*
 !results/.gitkeep
 models/
