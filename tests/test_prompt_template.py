@@ -4,10 +4,12 @@ import re
 
 from src.prompt_template import (
     MAX_CHUNK_TOKENS,
+    NO_CONTEXT_SYSTEM_INSTRUCTION,
     PROMPT_TEMPLATE_HASH,
     PROMPT_TEMPLATE_VERSION,
     SYSTEM_INSTRUCTION,
     format_prompt,
+    format_prompt_no_context,
     truncate_to_tokens,
 )
 
@@ -82,6 +84,16 @@ def test_truncate_to_tokens_noop_when_short() -> None:
     tokenizer = FakeTokenizer()
     text = "short text stays intact"
     assert truncate_to_tokens(text, tokenizer) == text
+
+
+def test_no_context_prompt_valid() -> None:
+    prompt = format_prompt_no_context(QUESTION)
+    assert prompt.startswith("<|system|>\n")
+    assert prompt.endswith("<|assistant|>\n")
+    assert NO_CONTEXT_SYSTEM_INSTRUCTION in prompt
+    assert SYSTEM_INSTRUCTION not in prompt
+    assert f"Question: {QUESTION}" in prompt
+    assert not re.search(r"\[doc_\d+\]", prompt)
 
 
 def test_version_and_hash_exported() -> None:
