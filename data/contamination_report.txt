@@ -1,0 +1,16 @@
+FinSight contamination report: FinQA train vs FinanceBench
+Scope: the gate fails only on question-level Jaccard overlap (> 0.7). Document overlap and numeric cross-ref sections are logged for transparency but are not gated.
+FinQA train records: 6251
+FinanceBench questions: 150
+
+[1] Question pairs with Jaccard > 0.7 (FAIL if any): 0
+
+[2] Near-miss question pairs (0.6 <= Jaccard <= 0.7, review manually): 0
+
+[3] Company+year present in both datasets (log-only): 2
+  GIS 2019 (General Mills): finqa_records=12 financebench_questions=1
+  WMT 2018 (Walmart): finqa_records=5 financebench_questions=1
+
+[4] Numeric answers equal for same company+year (log-only): 0
+
+[5] FinanceBench companies with no ticker match (excluded from [3] and [4]): 0
