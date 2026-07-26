@@ -15,6 +15,10 @@ SYSTEM_INSTRUCTION = (
     f'exactly: "{REFUSAL_TEXT}"'
 )
 
+NO_CONTEXT_SYSTEM_INSTRUCTION = (
+    "You are a financial analyst assistant. Answer the question concisely."
+)
+
 _DOC_HEADER = "[doc_{index}] ({ticker} {filing} FY{fy} — {section}):"
 _PROMPT_STRUCTURE = (
     "<|system|>\n{system}<|end|>\n<|user|>\n{user}<|end|>\n<|assistant|>\n"
@@ -22,7 +26,13 @@ _PROMPT_STRUCTURE = (
 
 PROMPT_TEMPLATE_HASH = hashlib.sha256(
     "\x1e".join(
-        [PROMPT_TEMPLATE_VERSION, SYSTEM_INSTRUCTION, _DOC_HEADER, _PROMPT_STRUCTURE]
+        [
+            PROMPT_TEMPLATE_VERSION,
+            SYSTEM_INSTRUCTION,
+            NO_CONTEXT_SYSTEM_INSTRUCTION,
+            _DOC_HEADER,
+            _PROMPT_STRUCTURE,
+        ]
     ).encode()
 ).hexdigest()[:12]
 
@@ -52,3 +62,9 @@ def format_prompt(
         blocks.append(f"{header}\n{body}")
     user = "\n\n".join([*blocks, f"Question: {question}"])
     return _PROMPT_STRUCTURE.format(system=SYSTEM_INSTRUCTION, user=user)
+
+
+def format_prompt_no_context(question: str) -> str:
+    return _PROMPT_STRUCTURE.format(
+        system=NO_CONTEXT_SYSTEM_INSTRUCTION, user=f"Question: {question}"
+    )
