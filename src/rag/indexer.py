@@ -41,7 +41,43 @@ CHROMA_METADATA_KEYS = (
     "chunk_id",
     "parse_path",
     "source_set",
+    "doc_slug",
 )
+
+SLUG_TO_TICKER = {
+    "3M": "MMM",
+    "ACTIVISIONBLIZZARD": "ATVI",
+    "ADOBE": "ADBE",
+    "AES": "AES",
+    "AMAZON": "AMZN",
+    "AMCOR": "AMCR",
+    "AMD": "AMD",
+    "AMERICANEXPRESS": "AXP",
+    "AMERICANWATERWORKS": "AWK",
+    "BESTBUY": "BBY",
+    "BLOCK": "XYZ",
+    "BOEING": "BA",
+    "COCACOLA": "KO",
+    "CORNING": "GLW",
+    "COSTCO": "COST",
+    "CVSHEALTH": "CVS",
+    "FOOTLOCKER": "FL",
+    "GENERALMILLS": "GIS",
+    "JOHNSON_JOHNSON": "JNJ",
+    "JPMORGAN": "JPM",
+    "KRAFTHEINZ": "KHC",
+    "LOCKHEEDMARTIN": "LMT",
+    "MGMRESORTS": "MGM",
+    "MICROSOFT": "MSFT",
+    "NETFLIX": "NFLX",
+    "NIKE": "NKE",
+    "PAYPAL": "PYPL",
+    "PEPSICO": "PEP",
+    "PFIZER": "PFE",
+    "ULTABEAUTY": "ULTA",
+    "VERIZON": "VZ",
+    "WALMART": "WMT",
+}
 
 _PERIOD = re.compile(r"^\d{4}(?:Q\d)?$")
 _DATED = re.compile(r"dated[-_](\d{4}-\d{2}-\d{2})")
@@ -89,6 +125,7 @@ class LoadedDocument:
     form: str
     source_set: str
     chunks: list[dict[str, Any]]
+    doc_slug: str = ""
 
 
 def _normalize_form(token: str) -> str:
@@ -172,17 +209,27 @@ def derive_corpus_metadata(
     return ticker, fy, form
 
 
+def resolve_eval_ticker(slug: str) -> str:
+    ticker = SLUG_TO_TICKER.get(slug)
+    if ticker is None:
+        raise ValueError(
+            f"FinanceBench slug {slug!r} has no SEC symbol in SLUG_TO_TICKER; "
+            "add a hand-checked entry before indexing."
+        )
+    return ticker
+
+
 def derive_document_metadata(
     path: str | Path, cik_to_ticker: Mapping[str, str]
-) -> tuple[str, str, str, str]:
+) -> tuple[str, str, str, str, str]:
     file_path = Path(path)
     suffix = file_path.suffix.lower()
     if suffix in HTML_SUFFIXES:
         ticker, fy, form = derive_corpus_metadata(file_path.name, cik_to_ticker)
-        return ticker, fy, form, SOURCE_SET_CORPUS
+        return ticker, fy, form, SOURCE_SET_CORPUS, ""
     if suffix in TEXT_SUFFIXES:
-        ticker, fy, form = parse_eval_doc_name(file_path.stem)
-        return ticker, fy, form, SOURCE_SET_EVAL
+        slug, fy, form = parse_eval_doc_name(file_path.stem)
+        return resolve_eval_ticker(slug), fy, form, SOURCE_SET_EVAL, slug
     raise UnsupportedDocumentError(
         f"Unsupported document extension {file_path.suffix!r} for {file_path.name!r}."
     )
@@ -212,7 +259,7 @@ def load_documents(
             continue
         if path.suffix.lower() not in HTML_SUFFIXES + TEXT_SUFFIXES:
             continue
-        ticker, fy, form, source_set = derive_document_metadata(path, mapping)
+        ticker, fy, form, source_set, doc_slug = derive_document_metadata(path, mapping)
         if source_set == SOURCE_SET_CORPUS:
             cik, accession, _ = parse_corpus_filename(path.name)
             id_prefix: str | None = f"{cik}_{accession}"
@@ -230,6 +277,8 @@ def load_documents(
             overlap_tokens=overlap_tokens,
             tokenizer=tokenizer,
         )
+        for chunk in chunks:
+            chunk["doc_slug"] = doc_slug
         assign_chroma_ids(chunks, id_prefix)
         documents.append(
             LoadedDocument(
@@ -239,6 +288,7 @@ def load_documents(
                 form=form,
                 source_set=source_set,
                 chunks=chunks,
+                doc_slug=doc_slug,
             )
         )
     return documents
@@ -261,6 +311,7 @@ def build_manifest(documents: list[LoadedDocument]) -> dict[str, Any]:
         {
             "document": document.name,
             "ticker": document.ticker,
+            "doc_slug": document.doc_slug,
             "fy": document.fy,
             "form": document.form,
             "source_set": document.source_set,
@@ -305,6 +356,14 @@ def write_manifest(
 
 def get_collection(client: Any, name: str = COLLECTION_NAME) -> Any:
     return client.get_or_create_collection(name=name, metadata=COLLECTION_METADATA)
+
+
+def recreate_collection(client: Any, name: str = COLLECTION_NAME) -> Any:
+    try:
+        client.delete_collection(name)
+    except Exception:
+        pass
+    return client.create_collection(name=name, metadata=COLLECTION_METADATA)
 
 
 def upsert_chunks(
@@ -354,7 +413,7 @@ def build_index(
     chunks = flatten_chunks(documents)
     active_encoder = encoder if encoder is not None else SentenceTransformerEncoder()
     client = chromadb.PersistentClient(path=str(db_path))
-    collection = get_collection(client)
+    collection = recreate_collection(client)
     upsert_chunks(collection, chunks, active_encoder, batch_size=batch_size)
     write_manifest(documents, manifest_path)
     return collection.count()

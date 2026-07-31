@@ -2,6 +2,7 @@
   "documents": [
     {
       "chunk_count": 225,
+      "doc_slug": "",
       "document": "1018724_000101872422000005_amzn-20211231",
       "form": "10-K",
       "fy": "2021",
@@ -10,6 +11,7 @@
     },
     {
       "chunk_count": 238,
+      "doc_slug": "",
       "document": "1018724_000101872423000004_amzn-20221231",
       "form": "10-K",
       "fy": "2022",
@@ -18,6 +20,7 @@
     },
     {
       "chunk_count": 375,
+      "doc_slug": "",
       "document": "12927_000001292722000010_ba-20211231",
       "form": "10-K",
       "fy": "2021",
@@ -26,6 +29,7 @@
     },
     {
       "chunk_count": 265,
+      "doc_slug": "",
       "document": "1403568_000155837023004581_ulta-20230128x10k",
       "form": "10-K",
       "fy": "2023",
@@ -34,6 +38,7 @@
     },
     {
       "chunk_count": 487,
+      "doc_slug": "",
       "document": "1410636_000141063620000040_a12312019-awkx10kdocum",
       "form": "10-K",
       "fy": "2019",
@@ -42,6 +47,7 @@
     },
     {
       "chunk_count": 489,
+      "doc_slug": "",
       "document": "1410636_000141063621000101_awk-20201231",
       "form": "10-K",
       "fy": "2020",
@@ -50,6 +56,7 @@
     },
     {
       "chunk_count": 500,
+      "doc_slug": "",
       "document": "1410636_000141063622000048_awk-20211231",
       "form": "10-K",
       "fy": "2021",
@@ -58,6 +65,7 @@
     },
     {
       "chunk_count": 940,
+      "doc_slug": "",
       "document": "1637459_000163745919000049_form10-k2018",
       "form": "10-K",
       "fy": "2018",
@@ -66,6 +74,7 @@
     },
     {
       "chunk_count": 360,
+      "doc_slug": "",
       "document": "1748790_000174879020000025_amcr-20200630",
       "form": "10-K",
       "fy": "2020",
@@ -74,6 +83,7 @@
     },
     {
       "chunk_count": 314,
+      "doc_slug": "",
       "document": "1748790_000174879022000024_amcr-20220630",
       "form": "10-K",
       "fy": "2022",
@@ -82,6 +92,7 @@
     },
     {
       "chunk_count": 314,
+      "doc_slug": "",
       "document": "1748790_000174879023000030_amcr-20230630",
       "form": "10-K",
       "fy": "2023",
@@ -90,6 +101,7 @@
     },
     {
       "chunk_count": 417,
+      "doc_slug": "",
       "document": "200406_000020040622000022_jnj-20220102",
       "form": "10-K",
       "fy": "2022",
@@ -98,6 +110,7 @@
     },
     {
       "chunk_count": 423,
+      "doc_slug": "",
       "document": "200406_000020040623000016_jnj-20230101",
       "form": "10-K",
       "fy": "2023",
@@ -106,6 +119,7 @@
     },
     {
       "chunk_count": 532,
+      "doc_slug": "",
       "document": "21344_000002134421000008_ko-20201231",
       "form": "10-K",
       "fy": "2020",
@@ -114,6 +128,7 @@
     },
     {
       "chunk_count": 507,
+      "doc_slug": "",
       "document": "21344_000002134422000009_ko-20211231",
       "form": "10-K",
       "fy": "2021",
@@ -122,6 +137,7 @@
     },
     {
       "chunk_count": 402,
+      "doc_slug": "",
       "document": "24741_000143774922003247_glw20211231_10k",
       "form": "10-K",
       "fy": "2021",
@@ -130,6 +146,7 @@
     },
     {
       "chunk_count": 286,
+      "doc_slug": "",
       "document": "2488_000000248822000016_amd-20211225",
       "form": "10-K",
       "fy": "2021",
@@ -138,6 +155,7 @@
     },
     {
       "chunk_count": 334,
+      "doc_slug": "",
       "document": "320187_000032018718000142_nke-5312018x10k",
       "form": "10-K",
       "fy": "2018",
@@ -146,6 +164,7 @@
     },
     {
       "chunk_count": 319,
+      "doc_slug": "",
       "document": "320187_000032018719000051_nke-531201910k",
       "form": "10-K",
       "fy": "2019",
@@ -154,6 +173,7 @@
     },
     {
       "chunk_count": 343,
+      "doc_slug": "",
       "document": "320187_000032018721000028_nke-20210531",
       "form": "10-K",
       "fy": "2021",
@@ -162,6 +182,7 @@
     },
     {
       "chunk_count": 322,
+      "doc_slug": "",
       "document": "320187_000032018723000039_nke-20230531",
       "form": "10-K",
       "fy": "2023",
@@ -170,6 +191,7 @@
     },
     {
       "chunk_count": 197,
+      "doc_slug": "",
       "document": "320193_000032019322000108_aapl-20220924",
       "form": "10-K",
       "fy": "2022",
@@ -178,6 +200,7 @@
     },
     {
       "chunk_count": 188,
+      "doc_slug": "",
       "document": "320193_000032019323000106_aapl-20230930",
       "form": "10-K",
       "fy": "2023",
@@ -186,30 +209,34 @@
     },
     {
       "chunk_count": 462,
+      "doc_slug": "3M",
       "document": "3M_2018_10K",
       "form": "10-K",
       "fy": "2018",
       "source_set": "eval",
-      "ticker": "3M"
+      "ticker": "MMM"
     },
     {
       "chunk_count": 688,
+      "doc_slug": "3M",
       "document": "3M_2022_10K",
       "form": "10-K",
       "fy": "2022",
       "source_set": "eval",
-      "ticker": "3M"
+      "ticker": "MMM"
     },
     {
       "chunk_count": 273,
+      "doc_slug": "3M",
       "document": "3M_2023Q2_10Q",
       "form": "10-Q",
       "fy": "2023Q2",
       "source_set": "eval",
-      "ticker": "3M"
+      "ticker": "MMM"
     },
     {
       "chunk_count": 378,
+      "doc_slug": "",
       "document": "40704_000119312519184675_d725716d10k",
       "form": "10-K",
       "fy": "2019",
@@ -218,6 +245,7 @@
     },
     {
       "chunk_count": 349,
+      "doc_slug": "",
       "document": "40704_000119312520186469_d89717d10k",
       "form": "10-K",
       "fy": "2020",
@@ -226,6 +254,7 @@
     },
     {
       "chunk_count": 406,
+      "doc_slug": "",
       "document": "40704_000119312522185257_d313744d10k",
       "form": "10-K",
       "fy": "2022",
@@ -234,6 +263,7 @@
     },
     {
       "chunk_count": 521,
+      "doc_slug": "",
       "document": "4962_000000496222000008_axp-20211231",
       "form": "10-K",
       "fy": "2021",
@@ -242,6 +272,7 @@
     },
     {
       "chunk_count": 626,
+      "doc_slug": "",
       "document": "64803_000006480322000008_cvs-20211231",
       "form": "10-K",
       "fy": "2021",
@@ -250,6 +281,7 @@
     },
     {
       "chunk_count": 169,
+      "doc_slug": "",
       "document": "64803_000155837018000707_cvs-20171231x10k",
       "form": "10-K",
       "fy": "2017",
@@ -258,6 +290,7 @@
     },
     {
       "chunk_count": 474,
+      "doc_slug": "",
       "document": "66740_000006674022000010_mmm-20211231",
       "form": "10-K",
       "fy": "2021",
@@ -266,6 +299,7 @@
     },
     {
       "chunk_count": 481,
+      "doc_slug": "",
       "document": "66740_000006674023000014_mmm-20221231",
       "form": "10-K",
       "fy": "2022",
@@ -274,6 +308,7 @@
     },
     {
       "chunk_count": 490,
+      "doc_slug": "",
       "document": "66740_000155837019000470_mmm-20181231x10k",
       "form": "10-K",
       "fy": "2018",
@@ -282,6 +317,7 @@
     },
     {
       "chunk_count": 318,
+      "doc_slug": "",
       "document": "764478_000076447817000008_bby-2017x10k",
       "form": "10-K",
       "fy": "2017",
@@ -290,6 +326,7 @@
     },
     {
       "chunk_count": 316,
+      "doc_slug": "",
       "document": "764478_000076447819000009_bby-2019x10k",
       "form": "10-K",
       "fy": "2019",
@@ -298,6 +335,7 @@
     },
     {
       "chunk_count": 250,
+      "doc_slug": "",
       "document": "764478_000076447823000006_bby-20230128x10k",
       "form": "10-K",
       "fy": "2023",
@@ -306,6 +344,7 @@
     },
     {
       "chunk_count": 252,
+      "doc_slug": "",
       "document": "764478_000076447824000010_bby-20240203x10k",
       "form": "10-K",
       "fy": "2024",
@@ -314,6 +353,7 @@
     },
     {
       "chunk_count": 382,
+      "doc_slug": "",
       "document": "77476_000007747621000007_pep-20201226",
       "form": "10-K",
       "fy": "2020",
@@ -322,6 +362,7 @@
     },
     {
       "chunk_count": 379,
+      "doc_slug": "",
       "document": "77476_000007747622000010_pep-20211225",
       "form": "10-K",
       "fy": "2021",
@@ -330,6 +371,7 @@
     },
     {
       "chunk_count": 392,
+      "doc_slug": "",
       "document": "77476_000007747623000007_pep-20221231",
       "form": "10-K",
       "fy": "2022",
@@ -338,6 +380,7 @@
     },
     {
       "chunk_count": 600,
+      "doc_slug": "",
       "document": "78003_000007800321000038_pfe-20201231",
       "form": "10-K",
       "fy": "2020",
@@ -346,6 +389,7 @@
     },
     {
       "chunk_count": 573,
+      "doc_slug": "",
       "document": "78003_000007800323000024_pfe-20221231",
       "form": "10-K",
       "fy": "2022",
@@ -354,6 +398,7 @@
     },
     {
       "chunk_count": 301,
+      "doc_slug": "",
       "document": "789019_000095017023035122_msft-20230630",
       "form": "10-K",
       "fy": "2023",
@@ -362,6 +407,7 @@
     },
     {
       "chunk_count": 306,
+      "doc_slug": "",
       "document": "789019_000156459022026876_msft-10k_20220630",
       "form": "10-K",
       "fy": "2022",
@@ -370,6 +416,7 @@
     },
     {
       "chunk_count": 452,
+      "doc_slug": "",
       "document": "789570_000078957022000005_mgm-20211231",
       "form": "10-K",
       "fy": "2021",
@@ -378,6 +425,7 @@
     },
     {
       "chunk_count": 409,
+      "doc_slug": "",
       "document": "789570_000078957023000008_mgm-20221231",
       "form": "10-K",
       "fy": "2022",
@@ -386,6 +434,7 @@
     },
     {
       "chunk_count": 477,
+      "doc_slug": "",
       "document": "789570_000156459020007393_mgm-10k_20191231",
       "form": "10-K",
       "fy": "2019",
@@ -394,6 +443,7 @@
     },
     {
       "chunk_count": 306,
+      "doc_slug": "",
       "document": "796343_000079634322000032_adbe-20211203",
       "form": "10-K",
       "fy": "2021",
@@ -402,6 +452,7 @@
     },
     {
       "chunk_count": 745,
+      "doc_slug": "",
       "document": "874761_000087476122000022_aes-20211231",
       "form": "10-K",
       "fy": "2021",
@@ -410,6 +461,7 @@
     },
     {
       "chunk_count": 190,
+      "doc_slug": "",
       "document": "909832_000090983221000014_cost-20210829",
       "form": "10-K",
       "fy": "2021",
@@ -418,6 +470,7 @@
     },
     {
       "chunk_count": 398,
+      "doc_slug": "",
       "document": "936468_000093646820000016_lmtq4201910k",
       "form": "10-K",
       "fy": "2019",
@@ -426,6 +479,7 @@
     },
     {
       "chunk_count": 411,
+      "doc_slug": "",
       "document": "936468_000093646821000013_lmt-20201231",
       "form": "10-K",
       "fy": "2020",
@@ -434,6 +488,7 @@
     },
     {
       "chunk_count": 403,
+      "doc_slug": "",
       "document": "936468_000093646822000008_lmt-20211231",
       "form": "10-K",
       "fy": "2021",
@@ -442,46 +497,52 @@
     },
     {
       "chunk_count": 459,
+      "doc_slug": "ACTIVISIONBLIZZARD",
       "document": "ACTIVISIONBLIZZARD_2019_10K",
       "form": "10-K",
       "fy": "2019",
       "source_set": "eval",
-      "ticker": "ACTIVISIONBLIZZARD"
+      "ticker": "ATVI"
     },
     {
       "chunk_count": 341,
+      "doc_slug": "ADOBE",
       "document": "ADOBE_2015_10K",
       "form": "10-K",
       "fy": "2015",
       "source_set": "eval",
-      "ticker": "ADOBE"
+      "ticker": "ADBE"
     },
     {
       "chunk_count": 310,
+      "doc_slug": "ADOBE",
       "document": "ADOBE_2016_10K",
       "form": "10-K",
       "fy": "2016",
       "source_set": "eval",
-      "ticker": "ADOBE"
+      "ticker": "ADBE"
     },
     {
       "chunk_count": 304,
+      "doc_slug": "ADOBE",
       "document": "ADOBE_2017_10K",
       "form": "10-K",
       "fy": "2017",
       "source_set": "eval",
-      "ticker": "ADOBE"
+      "ticker": "ADBE"
     },
     {
       "chunk_count": 263,
+      "doc_slug": "ADOBE",
       "document": "ADOBE_2022_10K",
       "form": "10-K",
       "fy": "2022",
       "source_set": "eval",
-      "ticker": "ADOBE"
+      "ticker": "ADBE"
     },
     {
       "chunk_count": 708,
+      "doc_slug": "AES",
       "document": "AES_2022_10K",
       "form": "10-K",
       "fy": "2022",
@@ -490,62 +551,70 @@
     },
     {
       "chunk_count": 234,
+      "doc_slug": "AMAZON",
       "document": "AMAZON_2017_10K",
       "form": "10-K",
       "fy": "2017",
       "source_set": "eval",
-      "ticker": "AMAZON"
+      "ticker": "AMZN"
     },
     {
       "chunk_count": 222,
+      "doc_slug": "AMAZON",
       "document": "AMAZON_2019_10K",
       "form": "10-K",
       "fy": "2019",
       "source_set": "eval",
-      "ticker": "AMAZON"
+      "ticker": "AMZN"
     },
     {
       "chunk_count": 449,
+      "doc_slug": "AMCOR",
       "document": "AMCOR_2020_10K",
       "form": "10-K",
       "fy": "2020",
       "source_set": "eval",
-      "ticker": "AMCOR"
+      "ticker": "AMCR"
     },
     {
       "chunk_count": 23,
+      "doc_slug": "AMCOR",
       "document": "AMCOR_2022_8K_dated-2022-07-01",
       "form": "8-K",
       "fy": "2022-07-01",
       "source_set": "eval",
-      "ticker": "AMCOR"
+      "ticker": "AMCR"
     },
     {
       "chunk_count": 99,
+      "doc_slug": "AMCOR",
       "document": "AMCOR_2023Q2_10Q",
       "form": "10-Q",
       "fy": "2023Q2",
       "source_set": "eval",
-      "ticker": "AMCOR"
+      "ticker": "AMCR"
     },
     {
       "chunk_count": 45,
+      "doc_slug": "AMCOR",
       "document": "AMCOR_2023Q4_EARNINGS",
       "form": "EARNINGS",
       "fy": "2023Q4",
       "source_set": "eval",
-      "ticker": "AMCOR"
+      "ticker": "AMCR"
     },
     {
       "chunk_count": 366,
+      "doc_slug": "AMCOR",
       "document": "AMCOR_2023_10K",
       "form": "10-K",
       "fy": "2023",
       "source_set": "eval",
-      "ticker": "AMCOR"
+      "ticker": "AMCR"
     },
     {
       "chunk_count": 557,
+      "doc_slug": "AMD",
       "document": "AMD_2015_10K",
       "form": "10-K",
       "fy": "2015",
@@ -554,6 +623,7 @@
     },
     {
       "chunk_count": 307,
+      "doc_slug": "AMD",
       "document": "AMD_2022_10K",
       "form": "10-K",
       "fy": "2022",
@@ -562,531 +632,597 @@
     },
     {
       "chunk_count": 618,
+      "doc_slug": "AMERICANEXPRESS",
       "document": "AMERICANEXPRESS_2022_10K",
       "form": "10-K",
       "fy": "2022",
       "source_set": "eval",
-      "ticker": "AMERICANEXPRESS"
+      "ticker": "AXP"
     },
     {
       "chunk_count": 449,
+      "doc_slug": "AMERICANWATERWORKS",
       "document": "AMERICANWATERWORKS_2020_10K",
       "form": "10-K",
       "fy": "2020",
       "source_set": "eval",
-      "ticker": "AMERICANWATERWORKS"
+      "ticker": "AWK"
     },
     {
       "chunk_count": 486,
+      "doc_slug": "AMERICANWATERWORKS",
       "document": "AMERICANWATERWORKS_2021_10K",
       "form": "10-K",
       "fy": "2021",
       "source_set": "eval",
-      "ticker": "AMERICANWATERWORKS"
+      "ticker": "AWK"
     },
     {
       "chunk_count": 755,
+      "doc_slug": "AMERICANWATERWORKS",
       "document": "AMERICANWATERWORKS_2022_10K",
       "form": "10-K",
       "fy": "2022",
       "source_set": "eval",
-      "ticker": "AMERICANWATERWORKS"
+      "ticker": "AWK"
     },
     {
       "chunk_count": 275,
+      "doc_slug": "BESTBUY",
       "document": "BESTBUY_2017_10K",
       "form": "10-K",
       "fy": "2017",
       "source_set": "eval",
-      "ticker": "BESTBUY"
+      "ticker": "BBY"
     },
     {
       "chunk_count": 274,
+      "doc_slug": "BESTBUY",
       "document": "BESTBUY_2019_10K",
       "form": "10-K",
       "fy": "2019",
       "source_set": "eval",
-      "ticker": "BESTBUY"
+      "ticker": "BBY"
     },
     {
       "chunk_count": 223,
+      "doc_slug": "BESTBUY",
       "document": "BESTBUY_2023_10K",
       "form": "10-K",
       "fy": "2023",
       "source_set": "eval",
-      "ticker": "BESTBUY"
+      "ticker": "BBY"
     },
     {
       "chunk_count": 80,
+      "doc_slug": "BESTBUY",
       "document": "BESTBUY_2024Q2_10Q",
       "form": "10-Q",
       "fy": "2024Q2",
       "source_set": "eval",
-      "ticker": "BESTBUY"
+      "ticker": "BBY"
     },
     {
       "chunk_count": 299,
+      "doc_slug": "BLOCK",
       "document": "BLOCK_2016_10K",
       "form": "10-K",
       "fy": "2016",
       "source_set": "eval",
-      "ticker": "BLOCK"
+      "ticker": "XYZ"
     },
     {
       "chunk_count": 413,
+      "doc_slug": "BLOCK",
       "document": "BLOCK_2020_10K",
       "form": "10-K",
       "fy": "2020",
       "source_set": "eval",
-      "ticker": "BLOCK"
+      "ticker": "XYZ"
     },
     {
       "chunk_count": 304,
+      "doc_slug": "BOEING",
       "document": "BOEING_2018_10K",
       "form": "10-K",
       "fy": "2018",
       "source_set": "eval",
-      "ticker": "BOEING"
+      "ticker": "BA"
     },
     {
       "chunk_count": 398,
+      "doc_slug": "BOEING",
       "document": "BOEING_2022_10K",
       "form": "10-K",
       "fy": "2022",
       "source_set": "eval",
-      "ticker": "BOEING"
+      "ticker": "BA"
     },
     {
       "chunk_count": 565,
+      "doc_slug": "COCACOLA",
       "document": "COCACOLA_2017_10K",
       "form": "10-K",
       "fy": "2017",
       "source_set": "eval",
-      "ticker": "COCACOLA"
+      "ticker": "KO"
     },
     {
       "chunk_count": 525,
+      "doc_slug": "COCACOLA",
       "document": "COCACOLA_2021_10K",
       "form": "10-K",
       "fy": "2021",
       "source_set": "eval",
-      "ticker": "COCACOLA"
+      "ticker": "KO"
     },
     {
       "chunk_count": 503,
+      "doc_slug": "COCACOLA",
       "document": "COCACOLA_2022_10K",
       "form": "10-K",
       "fy": "2022",
       "source_set": "eval",
-      "ticker": "COCACOLA"
+      "ticker": "KO"
     },
     {
       "chunk_count": 335,
+      "doc_slug": "CORNING",
       "document": "CORNING_2020_10K",
       "form": "10-K",
       "fy": "2020",
       "source_set": "eval",
-      "ticker": "CORNING"
+      "ticker": "GLW"
     },
     {
       "chunk_count": 325,
+      "doc_slug": "CORNING",
       "document": "CORNING_2021_10K",
       "form": "10-K",
       "fy": "2021",
       "source_set": "eval",
-      "ticker": "CORNING"
+      "ticker": "GLW"
     },
     {
       "chunk_count": 365,
+      "doc_slug": "CORNING",
       "document": "CORNING_2022_10K",
       "form": "10-K",
       "fy": "2022",
       "source_set": "eval",
-      "ticker": "CORNING"
+      "ticker": "GLW"
     },
     {
       "chunk_count": 177,
+      "doc_slug": "COSTCO",
       "document": "COSTCO_2021_10K",
       "form": "10-K",
       "fy": "2021",
       "source_set": "eval",
-      "ticker": "COSTCO"
+      "ticker": "COST"
     },
     {
       "chunk_count": 1043,
+      "doc_slug": "CVSHEALTH",
       "document": "CVSHEALTH_2018_10K",
       "form": "10-K",
       "fy": "2018",
       "source_set": "eval",
-      "ticker": "CVSHEALTH"
+      "ticker": "CVS"
     },
     {
       "chunk_count": 628,
+      "doc_slug": "CVSHEALTH",
       "document": "CVSHEALTH_2022_10K",
       "form": "10-K",
       "fy": "2022",
       "source_set": "eval",
-      "ticker": "CVSHEALTH"
+      "ticker": "CVS"
     },
     {
       "chunk_count": 6,
+      "doc_slug": "FOOTLOCKER",
       "document": "FOOTLOCKER_2022_8K_dated-2022-05-20",
       "form": "8-K",
       "fy": "2022-05-20",
       "source_set": "eval",
-      "ticker": "FOOTLOCKER"
+      "ticker": "FL"
     },
     {
       "chunk_count": 72,
+      "doc_slug": "FOOTLOCKER",
       "document": "FOOTLOCKER_2022_8K_dated_2022-08-19",
       "form": "8-K",
       "fy": "2022-08-19",
       "source_set": "eval",
-      "ticker": "FOOTLOCKER"
+      "ticker": "FL"
     },
     {
       "chunk_count": 410,
+      "doc_slug": "GENERALMILLS",
       "document": "GENERALMILLS_2019_10K",
       "form": "10-K",
       "fy": "2019",
       "source_set": "eval",
-      "ticker": "GENERALMILLS"
+      "ticker": "GIS"
     },
     {
       "chunk_count": 353,
+      "doc_slug": "GENERALMILLS",
       "document": "GENERALMILLS_2020_10K",
       "form": "10-K",
       "fy": "2020",
       "source_set": "eval",
-      "ticker": "GENERALMILLS"
+      "ticker": "GIS"
     },
     {
       "chunk_count": 327,
+      "doc_slug": "GENERALMILLS",
       "document": "GENERALMILLS_2022_10K",
       "form": "10-K",
       "fy": "2022",
       "source_set": "eval",
-      "ticker": "GENERALMILLS"
+      "ticker": "GIS"
     },
     {
       "chunk_count": 77,
+      "doc_slug": "JOHNSON_JOHNSON",
       "document": "JOHNSON_JOHNSON_2022Q4_EARNINGS",
       "form": "EARNINGS",
       "fy": "2022Q4",
       "source_set": "eval",
-      "ticker": "JOHNSON_JOHNSON"
+      "ticker": "JNJ"
     },
     {
       "chunk_count": 417,
+      "doc_slug": "JOHNSON_JOHNSON",
       "document": "JOHNSON_JOHNSON_2022_10K",
       "form": "10-K",
       "fy": "2022",
       "source_set": "eval",
-      "ticker": "JOHNSON_JOHNSON"
+      "ticker": "JNJ"
     },
     {
       "chunk_count": 76,
+      "doc_slug": "JOHNSON_JOHNSON",
       "document": "JOHNSON_JOHNSON_2023Q2_EARNINGS",
       "form": "EARNINGS",
       "fy": "2023Q2",
       "source_set": "eval",
-      "ticker": "JOHNSON_JOHNSON"
+      "ticker": "JNJ"
     },
     {
       "chunk_count": 66,
+      "doc_slug": "JOHNSON_JOHNSON",
       "document": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
       "form": "8-K",
       "fy": "2023-08-30",
       "source_set": "eval",
-      "ticker": "JOHNSON_JOHNSON"
+      "ticker": "JNJ"
     },
     {
       "chunk_count": 557,
+      "doc_slug": "JPMORGAN",
       "document": "JPMORGAN_2021Q1_10Q",
       "form": "10-Q",
       "fy": "2021Q1",
       "source_set": "eval",
-      "ticker": "JPMORGAN"
+      "ticker": "JPM"
     },
     {
       "chunk_count": 622,
+      "doc_slug": "JPMORGAN",
       "document": "JPMORGAN_2022Q2_10Q",
       "form": "10-Q",
       "fy": "2022Q2",
       "source_set": "eval",
-      "ticker": "JPMORGAN"
+      "ticker": "JPM"
     },
     {
       "chunk_count": 1259,
+      "doc_slug": "JPMORGAN",
       "document": "JPMORGAN_2022_10K",
       "form": "10-K",
       "fy": "2022",
       "source_set": "eval",
-      "ticker": "JPMORGAN"
+      "ticker": "JPM"
     },
     {
       "chunk_count": 702,
+      "doc_slug": "JPMORGAN",
       "document": "JPMORGAN_2023Q2_10Q",
       "form": "10-Q",
       "fy": "2023Q2",
       "source_set": "eval",
-      "ticker": "JPMORGAN"
+      "ticker": "JPM"
     },
     {
       "chunk_count": 437,
+      "doc_slug": "KRAFTHEINZ",
       "document": "KRAFTHEINZ_2019_10K",
       "form": "10-K",
       "fy": "2019",
       "source_set": "eval",
-      "ticker": "KRAFTHEINZ"
+      "ticker": "KHC"
     },
     {
       "chunk_count": 387,
+      "doc_slug": "LOCKHEEDMARTIN",
       "document": "LOCKHEEDMARTIN_2020_10K",
       "form": "10-K",
       "fy": "2020",
       "source_set": "eval",
-      "ticker": "LOCKHEEDMARTIN"
+      "ticker": "LMT"
     },
     {
       "chunk_count": 392,
+      "doc_slug": "LOCKHEEDMARTIN",
       "document": "LOCKHEEDMARTIN_2021_10K",
       "form": "10-K",
       "fy": "2021",
       "source_set": "eval",
-      "ticker": "LOCKHEEDMARTIN"
+      "ticker": "LMT"
     },
     {
       "chunk_count": 386,
+      "doc_slug": "LOCKHEEDMARTIN",
       "document": "LOCKHEEDMARTIN_2022_10K",
       "form": "10-K",
       "fy": "2022",
       "source_set": "eval",
-      "ticker": "LOCKHEEDMARTIN"
+      "ticker": "LMT"
     },
     {
       "chunk_count": 544,
+      "doc_slug": "MGMRESORTS",
       "document": "MGMRESORTS_2018_10K",
       "form": "10-K",
       "fy": "2018",
       "source_set": "eval",
-      "ticker": "MGMRESORTS"
+      "ticker": "MGM"
     },
     {
       "chunk_count": 458,
+      "doc_slug": "MGMRESORTS",
       "document": "MGMRESORTS_2020_10K",
       "form": "10-K",
       "fy": "2020",
       "source_set": "eval",
-      "ticker": "MGMRESORTS"
+      "ticker": "MGM"
     },
     {
       "chunk_count": 52,
+      "doc_slug": "MGMRESORTS",
       "document": "MGMRESORTS_2022Q4_EARNINGS",
       "form": "EARNINGS",
       "fy": "2022Q4",
       "source_set": "eval",
-      "ticker": "MGMRESORTS"
+      "ticker": "MGM"
     },
     {
       "chunk_count": 543,
+      "doc_slug": "MGMRESORTS",
       "document": "MGMRESORTS_2022_10K",
       "form": "10-K",
       "fy": "2022",
       "source_set": "eval",
-      "ticker": "MGMRESORTS"
+      "ticker": "MGM"
     },
     {
       "chunk_count": 156,
+      "doc_slug": "MGMRESORTS",
       "document": "MGMRESORTS_2023Q2_10Q",
       "form": "10-Q",
       "fy": "2023Q2",
       "source_set": "eval",
-      "ticker": "MGMRESORTS"
+      "ticker": "MGM"
     },
     {
       "chunk_count": 304,
+      "doc_slug": "MICROSOFT",
       "document": "MICROSOFT_2016_10K",
       "form": "10-K",
       "fy": "2016",
       "source_set": "eval",
-      "ticker": "MICROSOFT"
+      "ticker": "MSFT"
     },
     {
       "chunk_count": 260,
+      "doc_slug": "MICROSOFT",
       "document": "MICROSOFT_2023_10K",
       "form": "10-K",
       "fy": "2023",
       "source_set": "eval",
-      "ticker": "MICROSOFT"
+      "ticker": "MSFT"
     },
     {
       "chunk_count": 183,
+      "doc_slug": "NETFLIX",
       "document": "NETFLIX_2015_10K",
       "form": "10-K",
       "fy": "2015",
       "source_set": "eval",
-      "ticker": "NETFLIX"
+      "ticker": "NFLX"
     },
     {
       "chunk_count": 187,
+      "doc_slug": "NETFLIX",
       "document": "NETFLIX_2017_10K",
       "form": "10-K",
       "fy": "2017",
       "source_set": "eval",
-      "ticker": "NETFLIX"
+      "ticker": "NFLX"
     },
     {
       "chunk_count": 305,
+      "doc_slug": "NIKE",
       "document": "NIKE_2018_10K",
       "form": "10-K",
       "fy": "2018",
       "source_set": "eval",
-      "ticker": "NIKE"
+      "ticker": "NKE"
     },
     {
       "chunk_count": 294,
+      "doc_slug": "NIKE",
       "document": "NIKE_2019_10K",
       "form": "10-K",
       "fy": "2019",
       "source_set": "eval",
-      "ticker": "NIKE"
+      "ticker": "NKE"
     },
     {
       "chunk_count": 313,
+      "doc_slug": "NIKE",
       "document": "NIKE_2021_10K",
       "form": "10-K",
       "fy": "2021",
       "source_set": "eval",
-      "ticker": "NIKE"
+      "ticker": "NKE"
     },
     {
       "chunk_count": 294,
+      "doc_slug": "NIKE",
       "document": "NIKE_2023_10K",
       "form": "10-K",
       "fy": "2023",
       "source_set": "eval",
-      "ticker": "NIKE"
+      "ticker": "NKE"
     },
     {
       "chunk_count": 360,
+      "doc_slug": "PAYPAL",
       "document": "PAYPAL_2022_10K",
       "form": "10-K",
       "fy": "2022",
       "source_set": "eval",
-      "ticker": "PAYPAL"
+      "ticker": "PYPL"
     },
     {
       "chunk_count": 878,
+      "doc_slug": "PEPSICO",
       "document": "PEPSICO_2021_10K",
       "form": "10-K",
       "fy": "2021",
       "source_set": "eval",
-      "ticker": "PEPSICO"
+      "ticker": "PEP"
     },
     {
       "chunk_count": 909,
+      "doc_slug": "PEPSICO",
       "document": "PEPSICO_2022_10K",
       "form": "10-K",
       "fy": "2022",
       "source_set": "eval",
-      "ticker": "PEPSICO"
+      "ticker": "PEP"
     },
     {
       "chunk_count": 37,
+      "doc_slug": "PEPSICO",
       "document": "PEPSICO_2023Q1_EARNINGS",
       "form": "EARNINGS",
       "fy": "2023Q1",
       "source_set": "eval",
-      "ticker": "PEPSICO"
+      "ticker": "PEP"
     },
     {
       "chunk_count": 8,
+      "doc_slug": "PEPSICO",
       "document": "PEPSICO_2023_8K_dated-2023-05-05",
       "form": "8-K",
       "fy": "2023-05-05",
       "source_set": "eval",
-      "ticker": "PEPSICO"
+      "ticker": "PEP"
     },
     {
       "chunk_count": 450,
+      "doc_slug": "PEPSICO",
       "document": "PEPSICO_2023_8K_dated-2023-05-30",
       "form": "8-K",
       "fy": "2023-05-30",
       "source_set": "eval",
-      "ticker": "PEPSICO"
+      "ticker": "PEP"
     },
     {
       "chunk_count": 549,
+      "doc_slug": "PFIZER",
       "document": "PFIZER_2021_10K",
       "form": "10-K",
       "fy": "2021",
       "source_set": "eval",
-      "ticker": "PFIZER"
+      "ticker": "PFE"
     },
     {
       "chunk_count": 223,
+      "doc_slug": "PFIZER",
       "document": "Pfizer_2023Q2_10Q",
       "form": "10-Q",
       "fy": "2023Q2",
       "source_set": "eval",
-      "ticker": "PFIZER"
+      "ticker": "PFE"
     },
     {
       "chunk_count": 24,
+      "doc_slug": "ULTABEAUTY",
       "document": "ULTABEAUTY_2023Q4_EARNINGS",
       "form": "EARNINGS",
       "fy": "2023Q4",
       "source_set": "eval",
-      "ticker": "ULTABEAUTY"
+      "ticker": "ULTA"
     },
     {
       "chunk_count": 248,
+      "doc_slug": "ULTABEAUTY",
       "document": "ULTABEAUTY_2023_10K",
       "form": "10-K",
       "fy": "2023",
       "source_set": "eval",
-      "ticker": "ULTABEAUTY"
+      "ticker": "ULTA"
     },
     {
       "chunk_count": 366,
+      "doc_slug": "VERIZON",
       "document": "VERIZON_2021_10K",
       "form": "10-K",
       "fy": "2021",
       "source_set": "eval",
-      "ticker": "VERIZON"
+      "ticker": "VZ"
     },
     {
       "chunk_count": 366,
+      "doc_slug": "VERIZON",
       "document": "VERIZON_2022_10K",
       "form": "10-K",
       "fy": "2022",
       "source_set": "eval",
-      "ticker": "VERIZON"
+      "ticker": "VZ"
     },
     {
       "chunk_count": 704,
+      "doc_slug": "WALMART",
       "document": "WALMART_2018_10K",
       "form": "10-K",
       "fy": "2018",
       "source_set": "eval",
-      "ticker": "WALMART"
+      "ticker": "WMT"
     },
     {
       "chunk_count": 360,
+      "doc_slug": "WALMART",
       "document": "WALMART_2019_10K",
       "form": "10-K",
       "fy": "2019",
       "source_set": "eval",
-      "ticker": "WALMART"
+      "ticker": "WMT"
     },
     {
       "chunk_count": 453,
+      "doc_slug": "WALMART",
       "document": "WALMART_2020_10K",
       "form": "10-K",
       "fy": "2020",
       "source_set": "eval",
-      "ticker": "WALMART"
+      "ticker": "WMT"
     }
   ],
   "totals": {

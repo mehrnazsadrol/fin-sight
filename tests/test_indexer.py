@@ -10,6 +10,7 @@ from src.rag.chunker import SOURCE_SET_CORPUS, SOURCE_SET_EVAL
 from src.rag.indexer import (
     CHROMA_METADATA_KEYS,
     COLLECTION_NAME,
+    SLUG_TO_TICKER,
     LoadedDocument,
     assign_chroma_ids,
     build_cik_ticker_map,
@@ -22,6 +23,8 @@ from src.rag.indexer import (
     load_documents,
     parse_corpus_filename,
     parse_eval_doc_name,
+    recreate_collection,
+    resolve_eval_ticker,
     resolve_ticker_from_cik,
     upsert_chunks,
     verify_filter,
@@ -88,6 +91,7 @@ def make_chunk(chunk_id: str, ticker: str, source_set: str, text: str) -> dict:
         "chunk_id": chunk_id,
         "parse_path": "html",
         "source_set": source_set,
+        "doc_slug": "",
     }
 
 
@@ -214,20 +218,48 @@ def test_load_cik_ticker_map_reads_cache_offline(tmp_path: Path) -> None:
 
 def test_derive_document_metadata_dispatch() -> None:
     assert derive_document_metadata("data/raw/3M_2018_10K.txt", FAKE_CIK_MAP) == (
-        "3M",
+        "MMM",
         "2018",
         "10-K",
         SOURCE_SET_EVAL,
+        "3M",
     )
-    ticker, fy, form, source_set = derive_document_metadata(
+    ticker, fy, form, source_set, doc_slug = derive_document_metadata(
         "data/raw/320193_000032019322000108_aapl-20220924.htm", FAKE_CIK_MAP
     )
-    assert (ticker, source_set) == ("AAPL", SOURCE_SET_CORPUS)
+    assert (ticker, source_set, doc_slug) == ("AAPL", SOURCE_SET_CORPUS, "")
+
+
+def test_resolve_eval_ticker() -> None:
+    assert resolve_eval_ticker("COCACOLA") == "KO"
+    assert resolve_eval_ticker("JOHNSON_JOHNSON") == "JNJ"
+    with pytest.raises(ValueError):
+        resolve_eval_ticker("TESTCO")
+
+
+def test_slug_map_values_are_sec_symbols() -> None:
+    for slug, ticker in SLUG_TO_TICKER.items():
+        assert slug == slug.upper() and slug
+        assert ticker == ticker.upper() and ticker
+        assert not ticker.startswith("CIK")
+
+
+def test_dual_labelled_companies_converge() -> None:
+    expected = {
+        "3M": "MMM",
+        "GENERALMILLS": "GIS",
+        "CORNING": "GLW",
+        "COCACOLA": "KO",
+        "AMERICANEXPRESS": "AXP",
+        "PEPSICO": "PEP",
+    }
+    for slug, ticker in expected.items():
+        assert SLUG_TO_TICKER[slug] == ticker
 
 
 def test_load_documents_txt_metadata(tmp_path: Path) -> None:
     body = "\n".join(f"Sentence number {i} about revenue growth." for i in range(60))
-    (tmp_path / "TESTCO_2020_10K.txt").write_text(body, encoding="utf-8")
+    (tmp_path / "MICROSOFT_2020_10K.txt").write_text(body, encoding="utf-8")
     documents = load_documents(
         tmp_path,
         FAKE_CIK_MAP,
@@ -237,14 +269,16 @@ def test_load_documents_txt_metadata(tmp_path: Path) -> None:
     )
     assert len(documents) == 1
     document = documents[0]
-    assert document.ticker == "TESTCO"
+    assert document.ticker == "MSFT"
+    assert document.doc_slug == "MICROSOFT"
     assert document.source_set == SOURCE_SET_EVAL
     assert document.chunks
     for chunk in document.chunks:
         assert set(CHROMA_METADATA_KEYS).issubset(chunk.keys())
         assert chunk["source_set"] == SOURCE_SET_EVAL
-        assert chunk["ticker"] == "TESTCO"
-        assert chunk["chroma_id"].startswith("TESTCO_2020_10K_")
+        assert chunk["ticker"] == "MSFT"
+        assert chunk["doc_slug"] == "MICROSOFT"
+        assert chunk["chroma_id"].startswith("MICROSOFT_2020_10K_")
 
 
 def test_assign_chroma_ids_keys_on_prefix_not_chunk_id() -> None:
@@ -400,8 +434,8 @@ def test_source_set_filter_separates_eval_from_corpus() -> None:
     collection = make_collection()
     chunks = [
         make_chunk("corp_0", "AAPL", SOURCE_SET_CORPUS, "corpus one"),
-        make_chunk("eval_0", "3M", SOURCE_SET_EVAL, "eval one"),
-        make_chunk("eval_1", "3M", SOURCE_SET_EVAL, "eval two"),
+        make_chunk("eval_0", "MMM", SOURCE_SET_EVAL, "eval one"),
+        make_chunk("eval_1", "MMM", SOURCE_SET_EVAL, "eval two"),
     ]
     upsert_chunks(collection, chunks, FakeEmbedder())
     result = collection.get(where={"source_set": SOURCE_SET_EVAL})
@@ -427,3 +461,18 @@ def test_upsert_is_idempotent() -> None:
 def test_get_collection_uses_expected_name() -> None:
     collection = make_collection()
     assert collection.name == COLLECTION_NAME
+
+
+@requires_chroma
+def test_recreate_collection_drops_stale_chunks() -> None:
+    client = chromadb.EphemeralClient()
+    collection = recreate_collection(client)
+    upsert_chunks(
+        collection,
+        [make_chunk("stale_0", "AAPL", SOURCE_SET_CORPUS, "stale")],
+        FakeEmbedder(),
+    )
+    assert collection.count() == 1
+    fresh = recreate_collection(client)
+    assert fresh.count() == 0
+    assert fresh.name == COLLECTION_NAME
