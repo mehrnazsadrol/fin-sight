@@ -145,6 +145,11 @@ def test_score_file_end_to_end(tmp_path) -> None:
     assert 0.0 <= result["accuracy"] <= 1.0
     assert result["n_extraction_failed"] == 1
     assert result["n_missing_predictions"] == 0
+    assert result["per_question"] == [
+        {"question_id": "q1", "correct": True},
+        {"question_id": "q2", "correct": False},
+        {"question_id": "q3", "correct": True},
+    ]
     assert json.loads(output_path.read_text()) == result
 
 

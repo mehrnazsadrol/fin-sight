@@ -20,3 +20,5 @@ responses
 ruff
 black
 pre-commit
+openai
+tiktoken
