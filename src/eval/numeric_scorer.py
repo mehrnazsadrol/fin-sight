@@ -116,6 +116,7 @@ def score_file(
     n_multi_number = 0
     n_missing_predictions = 0
     n_scored = 0
+    per_question = []
     for record in numeric_records:
         prediction = predictions.get(record["question_id"])
         if prediction is None:
@@ -123,18 +124,21 @@ def score_file(
             continue
         n_scored += 1
         candidates = extract_numbers(prediction)
+        correct = False
         if not candidates:
             n_extraction_failed += 1
-            continue
-        if len(candidates) > 1:
-            n_multi_number += 1
-        if numeric_match(
-            candidates,
-            record["gold_answer_numeric"],
-            record["gold_answer_text"],
-            tolerance,
-        ):
+        else:
+            if len(candidates) > 1:
+                n_multi_number += 1
+            correct = numeric_match(
+                candidates,
+                record["gold_answer_numeric"],
+                record["gold_answer_text"],
+                tolerance,
+            )
+        if correct:
             n_correct += 1
+        per_question.append({"question_id": record["question_id"], "correct": correct})
 
     accuracy = n_correct / n_scored if n_scored else 0.0
     extraction_failure_rate = n_extraction_failed / n_scored if n_scored else 0.0
@@ -148,6 +152,7 @@ def score_file(
         "n_multi_number": n_multi_number,
         "n_missing_predictions": n_missing_predictions,
         "tolerance": tolerance,
+        "per_question": per_question,
     }
     if extraction_failure_rate > EXTRACTION_FAILURE_WARNING_RATE:
         result["extraction_failure_warning"] = True
