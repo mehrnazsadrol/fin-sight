@@ -16,6 +16,7 @@ data/finqa_train_clean.jsonl
 data/finqa_train_raw.json
 results/*
 !results/.gitkeep
+!results/baseline_manifest.json
 models/
 checkpoints/
 *.safetensors

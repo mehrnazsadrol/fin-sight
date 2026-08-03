@@ -1,0 +1,31 @@
+{
+  "cells": {
+    "baseline-base-norag": {
+      "num_questions": 150,
+      "prompt_template_hash": "d0cc854f6135",
+      "questions_sha256": "0eb67561fa3b9e9e662752f10b4e168ced74880655d6eca3fda2fd2a46eb1495",
+      "raw_predictions_sha256": "09814d267584890479df19e2f56e588205beb23b80edcd3998d85a0a6ae852db",
+      "run_id": "baseline-base-norag",
+      "run_meta_sha256": "a96b2982c10f6d8f4ac1e9475ef37ed9cfac5e60b0e3e940190a08a7e7f95146",
+      "seed": 42,
+      "timestamp": "2026-08-02T19:11:11",
+      "use_rag": false
+    },
+    "baseline-base-rag": {
+      "num_questions": 150,
+      "prompt_template_hash": "d0cc854f6135",
+      "questions_sha256": "0eb67561fa3b9e9e662752f10b4e168ced74880655d6eca3fda2fd2a46eb1495",
+      "raw_predictions_sha256": "204951be3e5c81d1633d69589ff10b2d7d8fa8fdcad9c942d995aced4ede744d",
+      "run_id": "baseline-base-rag",
+      "run_meta_sha256": "249f4907e58e9e650702ce9924e5a2730e05226383c00f54c399b3c3ec7aceae",
+      "seed": 42,
+      "timestamp": "2026-08-02T19:32:18",
+      "use_rag": true
+    }
+  },
+  "created": "2026-08-02T19:34:46",
+  "financebench_eval_sha256": "a907b1fd34f4a0147a8ea36d9d1a1ec52a81d444e9b46ec85d813154c1c36fcc",
+  "git_sha": "8e6af9a08f73213945c0b995b037b5a20b6a78a6",
+  "model": "microsoft/Phi-3-mini-128k-instruct",
+  "purpose": "Frozen pre-fine-tuning baseline (EVAL-2). Do not regenerate."
+}
