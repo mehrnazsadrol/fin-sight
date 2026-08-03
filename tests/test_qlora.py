@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import warnings
+from pathlib import Path
 
 import pytest
 import torch
@@ -34,13 +35,11 @@ LEGACY_TARGET_MODULES = [
 ]
 
 
+FIXTURE_CONFIG_DIR = Path(__file__).parent / "fixtures" / "phi3_mini_128k"
+
+
 def _full_config() -> transformers.PretrainedConfig:
-    try:
-        return transformers.AutoConfig.from_pretrained(
-            BASE_MODEL, local_files_only=True
-        )
-    except OSError:
-        pytest.skip("Phi-3 config not present in the local HuggingFace cache")
+    return transformers.AutoConfig.from_pretrained(FIXTURE_CONFIG_DIR)
 
 
 def _tiny_config() -> transformers.PretrainedConfig:
@@ -57,6 +56,24 @@ def _tiny_model() -> torch.nn.Module:
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         return transformers.AutoModelForCausalLM.from_config(_tiny_config())
+
+
+def test_vendored_config_matches_upstream() -> None:
+    try:
+        upstream = transformers.AutoConfig.from_pretrained(
+            BASE_MODEL, local_files_only=True
+        )
+    except OSError:
+        pytest.skip("Phi-3 config not present in the local HuggingFace cache")
+    fixture = _full_config()
+    for field in (
+        "hidden_size",
+        "intermediate_size",
+        "num_hidden_layers",
+        "num_attention_heads",
+        "num_key_value_heads",
+    ):
+        assert getattr(fixture, field) == getattr(upstream, field)
 
 
 def test_lora_config_matches_baseline_hyperparameters() -> None:
@@ -131,6 +148,11 @@ def test_attach_lora_is_deterministic_under_seed() -> None:
     for name, parameter in second.named_parameters():
         if "lora_A" in name:
             assert torch.equal(parameter, first_weights[name])
+
+
+def test_attach_lora_disables_cache_with_gradient_checkpointing() -> None:
+    model = attach_lora(_tiny_model(), use_gradient_checkpointing=True)
+    assert model.config.use_cache is False
 
 
 def test_attach_lora_freezes_everything_except_adapters() -> None:

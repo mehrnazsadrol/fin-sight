@@ -75,6 +75,8 @@ def attach_lora(
     seed: int = DEFAULT_SEED,
 ) -> PeftModel:
     set_seed(seed)
+    if use_gradient_checkpointing:
+        model.config.use_cache = False
     prepared = prepare_model_for_kbit_training(
         model,
         use_gradient_checkpointing=use_gradient_checkpointing,
