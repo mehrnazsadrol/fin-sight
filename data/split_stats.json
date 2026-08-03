@@ -1,0 +1,16 @@
+{
+  "has_gold_ratio_delta": 0.000803858520900369,
+  "n_shared_groups": 0,
+  "n_total": 6251,
+  "n_train": 5940,
+  "n_train_groups": 2007,
+  "n_val": 311,
+  "n_val_groups": 103,
+  "n_val_questions_checked": 311,
+  "seed": 42,
+  "train_has_gold_ratio": 0.75,
+  "val_fraction": 0.049752039673652215,
+  "val_gold_count": 233,
+  "val_has_gold_ratio": 0.7491961414790996,
+  "val_refusal_count": 78
+}
