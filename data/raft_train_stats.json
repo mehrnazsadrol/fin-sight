@@ -1,0 +1,16 @@
+{
+  "corpus_chunk_denominator": 20531,
+  "n_k_reduced": 0,
+  "n_missing_gold_inds": 0,
+  "n_pool_starved": 9,
+  "n_records": 6251,
+  "n_refusal": 1563,
+  "prompt_tokens": {
+    "max": 996,
+    "p50": 892,
+    "p90": 919,
+    "p95": 926
+  },
+  "refusal_fraction": 0.25003999360102386,
+  "seed": 42
+}
