@@ -37,6 +37,7 @@ def make_response(
     distances: list[float],
 ) -> dict[str, Any]:
     return {
+        "ids": [[f"id_{i}" for i in range(len(documents))]],
         "documents": [documents],
         "metadatas": [metadatas],
         "distances": [distances],
@@ -82,6 +83,17 @@ def test_retrieve_score_computation() -> None:
     assert results is not None
     assert results[0].score == pytest.approx(0.8)
     assert isinstance(results[0], RetrievedChunk)
+
+
+def test_retrieve_stamps_chroma_id_from_response_ids() -> None:
+    response = make_response(
+        ["a", "b"], [{"chunk_id": "shared"}, {"chunk_id": "shared"}], [0.1, 0.2]
+    )
+    collection = FakeCollection(response)
+    results = retrieve("q", collection, FakeEncoder(), ticker="AAPL")
+    assert results is not None
+    assert [chunk.metadata["chroma_id"] for chunk in results] == ["id_0", "id_1"]
+    assert results[0].metadata["chunk_id"] == "shared"
 
 
 def test_retrieve_top_k_respected() -> None:

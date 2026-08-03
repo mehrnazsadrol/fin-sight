@@ -69,8 +69,11 @@ def retrieve(
     documents = (response.get("documents") or [[]])[0]
     metadatas = (response.get("metadatas") or [[]])[0]
     distances = (response.get("distances") or [[]])[0]
+    ids = (response.get("ids") or [[]])[0]
     results: list[RetrievedChunk] = []
-    for text, metadata, distance in zip(documents, metadatas, distances):
+    for text, metadata, distance, chroma_id in zip(
+        documents, metadatas, distances, ids
+    ):
         score = 1.0 - float(distance)
         if score < min_score:
             continue
@@ -78,7 +81,7 @@ def retrieve(
             RetrievedChunk(
                 text=text,
                 score=score,
-                metadata=dict(metadata or {}),
+                metadata={**dict(metadata or {}), "chroma_id": chroma_id},
             )
         )
     if not results:
