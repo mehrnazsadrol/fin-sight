@@ -111,7 +111,7 @@ def run_smoke_test(
     dataset = Dataset.from_list(build_text_dataset(records, tokenizer.eos_token))
     config = build_sft_config(
         output_dir=output_dir,
-        compute_dtype_is_bf16=torch.cuda.is_bf16_supported(),
+        compute_dtype_is_bf16=torch.cuda.is_bf16_supported(including_emulation=False),
         max_length=max_length,
         max_steps=max_steps,
         seed=seed,
