@@ -132,10 +132,9 @@ def test_sft_config_keeps_baseline_learning_rate_and_schedule() -> None:
     assert config.lr_scheduler_type == "cosine"
 
 
-def test_sft_config_enables_gradient_checkpointing_non_reentrant() -> None:
+def test_sft_config_disables_gradient_checkpointing_for_speed() -> None:
     config = build_sft_config("/tmp/finsight-smoke", compute_dtype_is_bf16=False)
-    assert config.gradient_checkpointing is True
-    assert config.gradient_checkpointing_kwargs == {"use_reentrant": False}
+    assert config.gradient_checkpointing is False
 
 
 def test_sft_config_uses_language_modeling_dataset_field() -> None:
