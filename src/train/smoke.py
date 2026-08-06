@@ -28,9 +28,10 @@ VRAM_HEADROOM_WARN_BYTES = 14 * 1024**3
 OOM_GUIDANCE = (
     "CUDA OOM during the seq_len={max_length} smoke test.\n"
     "Peak allocated: {allocated_gib:.2f} GiB | peak reserved: {reserved_gib:.2f} GiB\n"
-    "Next step, in order: raise gradient_accumulation_steps to 16 (keeps the "
-    "effective batch, halves live activations). Do NOT lower max_length below "
-    "1024 until that has been tried, and do NOT raise it above 1024 until a full "
+    "Next steps, in order: re-enable gradient checkpointing (trades ~30-40% speed "
+    "for activation memory), then raise gradient_accumulation_steps to 16 (keeps "
+    "the effective batch, halves live activations). Do NOT lower max_length below "
+    "1024 until both have been tried, and do NOT raise it above 1024 until a full "
     "epoch completes."
 )
 
@@ -93,6 +94,14 @@ def format_oom_message(
     )
 
 
+def restore_fp32_trainable_params(model: Any) -> None:
+    import torch
+
+    for param in model.parameters():
+        if param.requires_grad:
+            param.data = param.data.to(torch.float32)
+
+
 def run_smoke_test(
     model: Any,
     tokenizer: Any,
@@ -111,7 +120,7 @@ def run_smoke_test(
     dataset = Dataset.from_list(build_text_dataset(records, tokenizer.eos_token))
     config = build_sft_config(
         output_dir=output_dir,
-        compute_dtype_is_bf16=torch.cuda.is_bf16_supported(),
+        compute_dtype_is_bf16=torch.cuda.is_bf16_supported(including_emulation=False),
         max_length=max_length,
         max_steps=max_steps,
         seed=seed,
@@ -122,6 +131,8 @@ def run_smoke_test(
         train_dataset=dataset,
         processing_class=tokenizer,
     )
+    if config.fp16:
+        restore_fp32_trainable_params(model)
     torch.cuda.empty_cache()
     torch.cuda.reset_peak_memory_stats()
     started = time.perf_counter()
@@ -174,8 +185,7 @@ def build_sft_config(
         logging_steps=LOGGING_STEPS,
         bf16=compute_dtype_is_bf16,
         fp16=not compute_dtype_is_bf16,
-        gradient_checkpointing=True,
-        gradient_checkpointing_kwargs={"use_reentrant": False},
+        gradient_checkpointing=False,
         report_to=[],
         save_strategy="no",
         seed=seed,
