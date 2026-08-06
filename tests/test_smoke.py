@@ -21,6 +21,7 @@ from src.train.smoke import (
     format_oom_message,
     load_records,
     losses_from_log_history,
+    restore_fp32_trainable_params,
 )
 
 EOS = "<|endoftext|>"
@@ -167,6 +168,11 @@ class FakeTokenizer:
     eos_token = EOS
 
 
+class FakeModel:
+    def parameters(self):
+        return []
+
+
 def _patch_cuda(monkeypatch, allocated: int, reserved: int, bf16: bool = False):
     import torch
 
@@ -191,7 +197,7 @@ def test_run_smoke_test_reports_losses_and_vram(monkeypatch, tmp_path) -> None:
     _patch_trainer(monkeypatch, lambda **kw: FakeTrainer(history))
 
     result = run_smoke_test(
-        model=object(),
+        model=FakeModel(),
         tokenizer=FakeTokenizer(),
         records=[_record() for _ in range(4)],
         output_dir=str(tmp_path),
@@ -214,7 +220,7 @@ def test_run_smoke_test_handles_oom(monkeypatch, tmp_path) -> None:
     _patch_trainer(monkeypatch, lambda **kw: FakeTrainer([], raise_oom=True))
 
     result = run_smoke_test(
-        model=object(),
+        model=FakeModel(),
         tokenizer=FakeTokenizer(),
         records=[_record() for _ in range(4)],
         output_dir=str(tmp_path),
@@ -233,7 +239,7 @@ def test_run_smoke_test_raises_when_no_loss_was_logged(monkeypatch, tmp_path) ->
 
     with pytest.raises(RuntimeError, match="no logged losses"):
         run_smoke_test(
-            model=object(),
+            model=FakeModel(),
             tokenizer=FakeTokenizer(),
             records=[_record() for _ in range(4)],
             output_dir=str(tmp_path),
@@ -252,7 +258,7 @@ def test_run_smoke_test_selects_precision_from_hardware(monkeypatch, tmp_path) -
     _patch_cuda(monkeypatch, allocated=1, reserved=1, bf16=False)
     _patch_trainer(monkeypatch, factory)
     run_smoke_test(
-        model=object(),
+        model=FakeModel(),
         tokenizer=FakeTokenizer(),
         records=[_record()],
         output_dir=str(tmp_path),
@@ -262,13 +268,71 @@ def test_run_smoke_test_selects_precision_from_hardware(monkeypatch, tmp_path) -
 
     _patch_cuda(monkeypatch, allocated=1, reserved=1, bf16=True)
     run_smoke_test(
-        model=object(),
+        model=FakeModel(),
         tokenizer=FakeTokenizer(),
         records=[_record()],
         output_dir=str(tmp_path),
     )
     assert captured["args"].bf16 is True
     assert captured["args"].fp16 is False
+
+
+def test_restore_fp32_trainable_params_casts_only_trainable() -> None:
+    import torch
+
+    trainable = torch.nn.Parameter(torch.zeros(2, dtype=torch.bfloat16))
+    frozen = torch.nn.Parameter(
+        torch.zeros(2, dtype=torch.bfloat16), requires_grad=False
+    )
+
+    class TinyModel:
+        def parameters(self):
+            return [trainable, frozen]
+
+    restore_fp32_trainable_params(TinyModel())
+    assert trainable.dtype == torch.float32
+    assert frozen.dtype == torch.bfloat16
+
+
+def test_run_smoke_test_undoes_trl_bf16_adapter_cast_only_under_fp16(
+    monkeypatch, tmp_path
+) -> None:
+    import torch
+
+    from src.train.smoke import run_smoke_test
+
+    def tiny_model():
+        param = torch.nn.Parameter(torch.zeros(2, dtype=torch.bfloat16))
+
+        class TinyModel:
+            def parameters(self):
+                return [param]
+
+        return TinyModel(), param
+
+    _patch_trainer(
+        monkeypatch, lambda **kw: FakeTrainer([{"loss": 2.0}, {"loss": 1.0}])
+    )
+
+    _patch_cuda(monkeypatch, allocated=1, reserved=1, bf16=False)
+    model, param = tiny_model()
+    run_smoke_test(
+        model=model,
+        tokenizer=FakeTokenizer(),
+        records=[_record()],
+        output_dir=str(tmp_path),
+    )
+    assert param.dtype == torch.float32
+
+    _patch_cuda(monkeypatch, allocated=1, reserved=1, bf16=True)
+    model, param = tiny_model()
+    run_smoke_test(
+        model=model,
+        tokenizer=FakeTokenizer(),
+        records=[_record()],
+        output_dir=str(tmp_path),
+    )
+    assert param.dtype == torch.bfloat16
 
 
 def test_committed_smoke_fixture_is_present_and_sized() -> None:

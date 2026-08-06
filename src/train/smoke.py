@@ -94,6 +94,14 @@ def format_oom_message(
     )
 
 
+def restore_fp32_trainable_params(model: Any) -> None:
+    import torch
+
+    for param in model.parameters():
+        if param.requires_grad:
+            param.data = param.data.to(torch.float32)
+
+
 def run_smoke_test(
     model: Any,
     tokenizer: Any,
@@ -123,6 +131,8 @@ def run_smoke_test(
         train_dataset=dataset,
         processing_class=tokenizer,
     )
+    if config.fp16:
+        restore_fp32_trainable_params(model)
     torch.cuda.empty_cache()
     torch.cuda.reset_peak_memory_stats()
     started = time.perf_counter()
