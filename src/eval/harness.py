@@ -80,6 +80,20 @@ def _git_sha() -> str | None:
         return None
 
 
+def load_completed_records(path: Path) -> list[dict[str, Any]]:
+    if not path.exists():
+        return []
+    records = []
+    for line in path.read_text().splitlines():
+        try:
+            record = json.loads(line)
+            validate_record(record)
+        except (json.JSONDecodeError, ValueError):
+            break
+        records.append(record)
+    return records
+
+
 class EvalHarness:
     def __init__(
         self,
@@ -89,19 +103,30 @@ class EvalHarness:
         top_k: int = DEFAULT_TOP_K,
         max_new_tokens: int = DEFAULT_MAX_NEW_TOKENS,
         device: str = "cpu",
+        model: Any = None,
+        tokenizer: Any = None,
     ) -> None:
         if use_rag and retriever is None:
             raise ValueError("use_rag=True requires a retriever")
+        if (model is None) != (tokenizer is None):
+            raise ValueError("model and tokenizer must be provided together")
         self.model_name_or_path = model_name_or_path
         self.retriever = retriever
         self.use_rag = use_rag
         self.top_k = top_k
         self.max_new_tokens = max_new_tokens
-        self.device = device
-        self.tokenizer = transformers.AutoTokenizer.from_pretrained(model_name_or_path)
-        self.model = transformers.AutoModelForCausalLM.from_pretrained(
-            model_name_or_path
-        ).to(device)
+        if model is not None:
+            self.model = model
+            self.tokenizer = tokenizer
+            self.device = next(model.parameters()).device
+        else:
+            self.device = device
+            self.tokenizer = transformers.AutoTokenizer.from_pretrained(
+                model_name_or_path
+            )
+            self.model = transformers.AutoModelForCausalLM.from_pretrained(
+                model_name_or_path
+            ).to(device)
         self.model.eval()
 
     def _build_prompt(self, question: str) -> tuple[str, list[str]]:
@@ -141,6 +166,7 @@ class EvalHarness:
         run_id: str | None = None,
         results_dir: str = DEFAULT_RESULTS_DIR,
         seed: int = DEFAULT_SEED,
+        extra_meta: Mapping[str, Any] | None = None,
     ) -> list[dict[str, Any]]:
         set_seed(seed)
         if run_id is None:
@@ -148,25 +174,34 @@ class EvalHarness:
         run_dir = Path(results_dir) / run_id
         run_dir.mkdir(parents=True, exist_ok=True)
 
-        records = []
-        for item in questions:
-            prompt, chunk_ids = self._build_prompt(item["question"])
-            prediction, prompt_tokens, generation_tokens = self._generate(prompt)
-            record = {
-                "id": item["question_id"],
-                "question": item["question"],
-                "prediction": prediction,
-                "prompt_tokens": prompt_tokens,
-                "generation_tokens": generation_tokens,
-                "retrieved_chunk_ids": chunk_ids,
-            }
-            validate_record(record)
-            records.append(record)
-
         predictions_path = run_dir / "raw_predictions.jsonl"
+        completed = load_completed_records(predictions_path)
+        answered = {record["id"]: record for record in completed}
         with predictions_path.open("w") as handle:
-            for record in records:
+            for record in completed:
                 handle.write(json.dumps(record) + "\n")
+
+        records = []
+        with predictions_path.open("a") as handle:
+            for item in questions:
+                existing = answered.get(item["question_id"])
+                if existing is not None:
+                    records.append(existing)
+                    continue
+                prompt, chunk_ids = self._build_prompt(item["question"])
+                prediction, prompt_tokens, generation_tokens = self._generate(prompt)
+                record = {
+                    "id": item["question_id"],
+                    "question": item["question"],
+                    "prediction": prediction,
+                    "prompt_tokens": prompt_tokens,
+                    "generation_tokens": generation_tokens,
+                    "retrieved_chunk_ids": chunk_ids,
+                }
+                validate_record(record)
+                records.append(record)
+                handle.write(json.dumps(record) + "\n")
+                handle.flush()
 
         meta = {
             "run_id": run_id,
@@ -184,7 +219,15 @@ class EvalHarness:
             "num_questions": len(questions),
             "questions_sha256": _questions_sha256(questions),
             "timestamp": time.strftime("%Y-%m-%dT%H:%M:%S"),
+            "device": str(self.device),
         }
+        if extra_meta:
+            overlap = sorted(meta.keys() & extra_meta.keys())
+            if overlap:
+                raise ValueError(
+                    f"extra_meta overrides reserved run_meta keys: {overlap}"
+                )
+            meta.update(extra_meta)
         with (run_dir / "run_meta.json").open("w") as handle:
             json.dump(meta, handle, indent=2)
 

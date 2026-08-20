@@ -149,6 +149,122 @@ def test_use_rag_without_retriever_raises(tmp_path):
         EvalHarness(model_dir, use_rag=True)
 
 
+def load_tiny_model_and_tokenizer(model_dir):
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+
+    return (
+        AutoModelForCausalLM.from_pretrained(model_dir),
+        AutoTokenizer.from_pretrained(model_dir),
+    )
+
+
+def test_injected_model_and_tokenizer_are_used(tmp_path):
+    import torch
+
+    model_dir = build_tiny_model_dir(tmp_path)
+    model, tokenizer = load_tiny_model_and_tokenizer(model_dir)
+    harness = EvalHarness(
+        "injected-label", model=model, tokenizer=tokenizer, max_new_tokens=8
+    )
+    assert harness.model is model
+    assert harness.tokenizer is tokenizer
+    assert harness.device == next(model.parameters()).device
+    assert isinstance(harness.device, torch.device)
+    records = harness.run(
+        QUESTIONS, run_id="injected", results_dir=str(tmp_path / "results")
+    )
+    assert len(records) == 2
+    meta = json.loads((tmp_path / "results" / "injected" / "run_meta.json").read_text())
+    assert meta["model_name_or_path"] == "injected-label"
+    assert meta["device"] == str(next(model.parameters()).device)
+
+
+def test_injecting_model_without_tokenizer_raises(tmp_path):
+    model_dir = build_tiny_model_dir(tmp_path)
+    model, tokenizer = load_tiny_model_and_tokenizer(model_dir)
+    with pytest.raises(ValueError):
+        EvalHarness("label", model=model)
+    with pytest.raises(ValueError):
+        EvalHarness("label", tokenizer=tokenizer)
+
+
+def test_resume_reuses_answered_questions(tmp_path):
+    model_dir = build_tiny_model_dir(tmp_path)
+    harness = EvalHarness(model_dir, max_new_tokens=8)
+    harness.run(QUESTIONS[:1], run_id="resume", results_dir=str(tmp_path / "results"))
+    predictions_path = tmp_path / "results" / "resume" / "raw_predictions.jsonl"
+    stored = json.loads(predictions_path.read_text().splitlines()[0])
+    stored["prediction"] = "SENTINEL"
+    predictions_path.write_text(json.dumps(stored) + "\n")
+    records = harness.run(
+        QUESTIONS, run_id="resume", results_dir=str(tmp_path / "results")
+    )
+    assert [record["id"] for record in records] == ["q1", "q2"]
+    assert records[0]["prediction"] == "SENTINEL"
+    lines = predictions_path.read_text().splitlines()
+    assert [json.loads(line)["id"] for line in lines] == ["q1", "q2"]
+
+
+def test_resume_discards_truncated_trailing_line(tmp_path):
+    model_dir = build_tiny_model_dir(tmp_path)
+    harness = EvalHarness(model_dir, max_new_tokens=8)
+    harness.run(
+        QUESTIONS[:1], run_id="truncated", results_dir=str(tmp_path / "results")
+    )
+    predictions_path = tmp_path / "results" / "truncated" / "raw_predictions.jsonl"
+    with predictions_path.open("a") as handle:
+        handle.write('{"id": "q2", "question": "wh')
+    records = harness.run(
+        QUESTIONS, run_id="truncated", results_dir=str(tmp_path / "results")
+    )
+    assert [record["id"] for record in records] == ["q1", "q2"]
+    lines = predictions_path.read_text().splitlines()
+    assert len(lines) == 2
+    for line in lines:
+        validate_record(json.loads(line))
+
+
+def test_resume_discards_schema_invalid_trailing_record(tmp_path):
+    from src.eval.harness import load_completed_records
+
+    model_dir = build_tiny_model_dir(tmp_path)
+    harness = EvalHarness(model_dir, max_new_tokens=8)
+    harness.run(QUESTIONS[:1], run_id="invalid", results_dir=str(tmp_path / "results"))
+    predictions_path = tmp_path / "results" / "invalid" / "raw_predictions.jsonl"
+    with predictions_path.open("a") as handle:
+        handle.write(json.dumps({"id": "q2", "question": "incomplete"}) + "\n")
+    completed = load_completed_records(predictions_path)
+    assert [record["id"] for record in completed] == ["q1"]
+    records = harness.run(
+        QUESTIONS, run_id="invalid", results_dir=str(tmp_path / "results")
+    )
+    assert [record["id"] for record in records] == ["q1", "q2"]
+    for line in predictions_path.read_text().splitlines():
+        validate_record(json.loads(line))
+
+
+def test_extra_meta_recorded_and_reserved_keys_rejected(tmp_path):
+    model_dir = build_tiny_model_dir(tmp_path)
+    harness = EvalHarness(model_dir, max_new_tokens=8)
+    harness.run(
+        QUESTIONS,
+        run_id="extra-meta",
+        results_dir=str(tmp_path / "results"),
+        extra_meta={"adapter_sha256": "abc123"},
+    )
+    meta = json.loads(
+        (tmp_path / "results" / "extra-meta" / "run_meta.json").read_text()
+    )
+    assert meta["adapter_sha256"] == "abc123"
+    with pytest.raises(ValueError):
+        harness.run(
+            QUESTIONS,
+            run_id="extra-meta-clash",
+            results_dir=str(tmp_path / "results"),
+            extra_meta={"seed": 1},
+        )
+
+
 def test_validate_record_rejects_bad_records():
     good = {
         "id": "q1",
