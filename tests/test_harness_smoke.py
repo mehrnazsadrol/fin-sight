@@ -8,7 +8,7 @@ from tokenizers.models import WordLevel
 from tokenizers.pre_tokenizers import WhitespaceSplit
 from transformers import GPT2Config, GPT2LMHeadModel, PreTrainedTokenizerFast
 
-from src.eval.harness import EvalHarness, validate_record
+from src.eval.harness import ChromaRetriever, EvalHarness, validate_record
 from src.rag.retriever import RetrievedChunk
 from src.utils.seed import set_seed
 
@@ -283,3 +283,122 @@ def test_validate_record_rejects_bad_records():
         validate_record(missing)
     with pytest.raises(ValueError):
         validate_record({**good, "retrieved_chunk_ids": [1]})
+
+
+DOC_QUESTIONS = [
+    {
+        "question_id": "q1",
+        "question": "What was total revenue?",
+        "doc_name": "3M_2018_10K",
+    },
+    {
+        "question_id": "q2",
+        "question": "What was the billion answer?",
+        "doc_name": "AES_2022_10K",
+    },
+]
+
+
+class ScopedFakeRetriever:
+    def __init__(self, chunks):
+        self.chunks = chunks
+        self.calls = []
+
+    def retrieve(self, query, k, doc_name=None):
+        self.calls.append((query, k, doc_name))
+        return self.chunks
+
+
+def test_document_scope_passes_doc_name_and_records_scope(tmp_path):
+    model_dir = build_tiny_model_dir(tmp_path)
+    retriever = ScopedFakeRetriever([make_chunk("c1")])
+    harness = EvalHarness(
+        model_dir,
+        max_new_tokens=8,
+        retriever=retriever,
+        use_rag=True,
+        retrieval_scope="document",
+    )
+    records = harness.run(
+        DOC_QUESTIONS, run_id="doc", results_dir=str(tmp_path / "results")
+    )
+    assert retriever.calls == [
+        (DOC_QUESTIONS[0]["question"], 4, "3M_2018_10K"),
+        (DOC_QUESTIONS[1]["question"], 4, "AES_2022_10K"),
+    ]
+    assert [record["retrieved_chunk_ids"] for record in records] == [["c1"], ["c1"]]
+    meta = json.loads((tmp_path / "results" / "doc" / "run_meta.json").read_text())
+    assert meta["retrieval_scope"] == "document"
+
+
+def test_shared_scope_keeps_two_argument_retrieve_call_and_records_scope(tmp_path):
+    model_dir = build_tiny_model_dir(tmp_path)
+    retriever = FakeRetriever([make_chunk("c1")])
+    run_harness(model_dir, tmp_path, "shared", retriever=retriever, use_rag=True)
+    assert retriever.calls == [
+        (QUESTIONS[0]["question"], 4),
+        (QUESTIONS[1]["question"], 4),
+    ]
+    meta = json.loads((tmp_path / "results" / "shared" / "run_meta.json").read_text())
+    assert meta["retrieval_scope"] == "shared"
+
+
+def test_no_rag_records_null_scope(tmp_path):
+    model_dir = build_tiny_model_dir(tmp_path)
+    run_harness(model_dir, tmp_path, "norag-scope")
+    meta = json.loads(
+        (tmp_path / "results" / "norag-scope" / "run_meta.json").read_text()
+    )
+    assert meta["retrieval_scope"] is None
+
+
+def test_document_scope_without_doc_name_raises(tmp_path):
+    model_dir = build_tiny_model_dir(tmp_path)
+    harness = EvalHarness(
+        model_dir,
+        max_new_tokens=8,
+        retriever=ScopedFakeRetriever([]),
+        use_rag=True,
+        retrieval_scope="document",
+    )
+    with pytest.raises(ValueError, match="doc_name"):
+        harness.run(QUESTIONS, run_id="nodoc", results_dir=str(tmp_path / "results"))
+
+
+def test_invalid_scope_and_document_scope_without_rag_raise(tmp_path):
+    model_dir = build_tiny_model_dir(tmp_path)
+    with pytest.raises(ValueError, match="retrieval_scope"):
+        EvalHarness(model_dir, retrieval_scope="global")
+    with pytest.raises(ValueError, match="use_rag"):
+        EvalHarness(model_dir, retrieval_scope="document")
+
+
+class RecordingCollection:
+    def __init__(self):
+        self.where = "unset"
+
+    def query(self, **kwargs):
+        self.where = kwargs["where"]
+        return {
+            "ids": [["id_0"]],
+            "documents": [["revenue was billion"]],
+            "metadatas": [[{"chunk_id": "c0"}]],
+            "distances": [[0.1]],
+        }
+
+
+class ConstantEncoder:
+    def encode(self, texts):
+        return [[0.1, 0.2] for _ in texts]
+
+
+def test_chroma_retriever_scopes_only_when_doc_name_given():
+    collection = RecordingCollection()
+    retriever = ChromaRetriever(collection, ConstantEncoder())
+    with pytest.warns(UserWarning):
+        retriever.retrieve("q", k=4)
+    assert collection.where is None
+    retriever.retrieve("q", k=4, doc_name="3M_2018_10K")
+    assert collection.where == {
+        "$and": [{"ticker": "MMM"}, {"fy": "2018"}, {"source_set": "eval"}]
+    }

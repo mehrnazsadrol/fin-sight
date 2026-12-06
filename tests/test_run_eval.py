@@ -30,3 +30,10 @@ def test_parse_args_defaults() -> None:
     assert args_rag.rag is True
     assert args_rag.limit == 3
     assert args_rag.device == "cpu"
+
+
+def test_parse_args_retrieval_scope() -> None:
+    assert parse_args([]).retrieval_scope == "shared"
+    assert parse_args(["--rag", "--retrieval-scope", "document"]).retrieval_scope == (
+        "document"
+    )

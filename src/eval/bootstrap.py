@@ -10,6 +10,30 @@ DEFAULT_RESAMPLES = 10_000
 DEFAULT_ALPHA = 0.05
 
 
+def bootstrap_mean_ci(
+    values: Sequence[float],
+    n_resamples: int = DEFAULT_RESAMPLES,
+    alpha: float = DEFAULT_ALPHA,
+    seed: int = DEFAULT_SEED,
+) -> dict[str, Any]:
+    if not len(values):
+        raise ValueError("bootstrap sample is empty")
+    data = np.asarray(values, dtype=float)
+    rng = np.random.default_rng(seed)
+    indices = rng.integers(0, len(data), size=(n_resamples, len(data)))
+    resampled_means = data[indices].mean(axis=1)
+    ci_low, ci_high = np.quantile(resampled_means, [alpha / 2, 1 - alpha / 2])
+    return {
+        "n": int(len(data)),
+        "mean": float(data.mean()),
+        "ci_low": float(ci_low),
+        "ci_high": float(ci_high),
+        "n_resamples": n_resamples,
+        "alpha": alpha,
+        "seed": seed,
+    }
+
+
 def paired_bootstrap_diff_ci(
     treatment: Sequence[float],
     control: Sequence[float],

@@ -45,6 +45,9 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", default=DEFAULT_MODEL)
     parser.add_argument("--rag", action="store_true")
+    parser.add_argument(
+        "--retrieval-scope", choices=("shared", "document"), default="shared"
+    )
     parser.add_argument("--eval-set", default=DEFAULT_EVAL_SET)
     parser.add_argument("--run-id", default=None)
     parser.add_argument("--results-dir", default="results")
@@ -64,9 +67,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     questions = load_questions(args.eval_set, args.limit)
     retriever = build_retriever() if args.rag else None
     logger.info(
-        "Running %s | rag=%s | device=%s | questions=%d",
+        "Running %s | rag=%s | scope=%s | device=%s | questions=%d",
         args.model,
         args.rag,
+        args.retrieval_scope,
         device,
         len(questions),
     )
@@ -74,6 +78,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         args.model,
         retriever=retriever,
         use_rag=args.rag,
+        retrieval_scope=args.retrieval_scope,
         max_new_tokens=args.max_new_tokens or DEFAULT_MAX_NEW_TOKENS,
         device=device,
     )

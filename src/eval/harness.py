@@ -16,12 +16,15 @@ from src.prompt_template import (
     format_prompt,
     format_prompt_no_context,
 )
-from src.rag.retriever import RetrievedChunk, retrieve
+from src.rag.retriever import RetrievedChunk, retrieve, retrieve_from_eval_doc
 from src.utils.seed import DEFAULT_SEED, set_seed
 
 DEFAULT_TOP_K = 4
 DEFAULT_MAX_NEW_TOKENS = 256
 DEFAULT_RESULTS_DIR = "results"
+RETRIEVAL_SCOPE_SHARED = "shared"
+RETRIEVAL_SCOPE_DOCUMENT = "document"
+RETRIEVAL_SCOPES = (RETRIEVAL_SCOPE_SHARED, RETRIEVAL_SCOPE_DOCUMENT)
 
 RECORD_SCHEMA: dict[str, type] = {
     "id": str,
@@ -34,7 +37,9 @@ RECORD_SCHEMA: dict[str, type] = {
 
 
 class RetrieverProtocol(Protocol):
-    def retrieve(self, query: str, k: int) -> list[RetrievedChunk] | None: ...
+    def retrieve(
+        self, query: str, k: int, doc_name: str | None = None
+    ) -> list[RetrievedChunk] | None: ...
 
 
 class ChromaRetriever:
@@ -42,8 +47,14 @@ class ChromaRetriever:
         self.collection = collection
         self.encoder = encoder
 
-    def retrieve(self, query: str, k: int) -> list[RetrievedChunk] | None:
-        return retrieve(query, self.collection, self.encoder, top_k=k)
+    def retrieve(
+        self, query: str, k: int, doc_name: str | None = None
+    ) -> list[RetrievedChunk] | None:
+        if doc_name is None:
+            return retrieve(query, self.collection, self.encoder, top_k=k)
+        return retrieve_from_eval_doc(
+            query, self.collection, self.encoder, doc_name, top_k=k
+        )
 
 
 def validate_record(record: Mapping[str, Any]) -> None:
@@ -105,14 +116,23 @@ class EvalHarness:
         device: str = "cpu",
         model: Any = None,
         tokenizer: Any = None,
+        retrieval_scope: str = RETRIEVAL_SCOPE_SHARED,
     ) -> None:
         if use_rag and retriever is None:
             raise ValueError("use_rag=True requires a retriever")
         if (model is None) != (tokenizer is None):
             raise ValueError("model and tokenizer must be provided together")
+        if retrieval_scope not in RETRIEVAL_SCOPES:
+            raise ValueError(
+                f"retrieval_scope must be one of {RETRIEVAL_SCOPES}, "
+                f"got {retrieval_scope!r}"
+            )
+        if retrieval_scope == RETRIEVAL_SCOPE_DOCUMENT and not use_rag:
+            raise ValueError("retrieval_scope='document' requires use_rag=True")
         self.model_name_or_path = model_name_or_path
         self.retriever = retriever
         self.use_rag = use_rag
+        self.retrieval_scope = retrieval_scope
         self.top_k = top_k
         self.max_new_tokens = max_new_tokens
         if model is not None:
@@ -129,10 +149,24 @@ class EvalHarness:
             ).to(device)
         self.model.eval()
 
-    def _build_prompt(self, question: str) -> tuple[str, list[str]]:
+    def _retrieve(self, item: Mapping[str, Any]) -> list[RetrievedChunk] | None:
+        if self.retrieval_scope == RETRIEVAL_SCOPE_SHARED:
+            return self.retriever.retrieve(item["question"], k=self.top_k)
+        doc_name = item.get("doc_name")
+        if not doc_name:
+            raise ValueError(
+                f"retrieval_scope='document' needs a doc_name for "
+                f"{item.get('question_id')!r}"
+            )
+        return self.retriever.retrieve(
+            item["question"], k=self.top_k, doc_name=doc_name
+        )
+
+    def _build_prompt(self, item: Mapping[str, Any]) -> tuple[str, list[str]]:
+        question = item["question"]
         if not self.use_rag:
             return format_prompt_no_context(question), []
-        chunks = self.retriever.retrieve(question, k=self.top_k)
+        chunks = self._retrieve(item)
         if chunks is None:
             chunks = []
         chunk_maps = [{"text": chunk.text, **chunk.metadata} for chunk in chunks]
@@ -188,7 +222,7 @@ class EvalHarness:
                 if existing is not None:
                     records.append(existing)
                     continue
-                prompt, chunk_ids = self._build_prompt(item["question"])
+                prompt, chunk_ids = self._build_prompt(item)
                 prediction, prompt_tokens, generation_tokens = self._generate(prompt)
                 record = {
                     "id": item["question_id"],
@@ -207,6 +241,7 @@ class EvalHarness:
             "run_id": run_id,
             "model_name_or_path": self.model_name_or_path,
             "use_rag": self.use_rag,
+            "retrieval_scope": self.retrieval_scope if self.use_rag else None,
             "top_k": self.top_k,
             "max_new_tokens": self.max_new_tokens,
             "seed": seed,

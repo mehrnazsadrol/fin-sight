@@ -8,9 +8,12 @@ from typing import Any
 from src.rag.indexer import (
     COLLECTION_NAME,
     DEFAULT_DB_PATH,
+    SOURCE_SET_EVAL,
     Encoder,
     SentenceTransformerEncoder,
     get_collection,
+    parse_eval_doc_name,
+    resolve_eval_ticker,
 )
 
 DEFAULT_TOP_K = 5
@@ -41,6 +44,11 @@ def build_where(
     if len(clauses) == 1:
         return clauses[0]
     return {"$and": clauses}
+
+
+def eval_doc_scope(doc_name: str) -> tuple[str, str]:
+    slug, fy, _ = parse_eval_doc_name(doc_name)
+    return resolve_eval_ticker(slug), fy
 
 
 def retrieve(
@@ -88,6 +96,27 @@ def retrieve(
         return None
     results.sort(key=lambda chunk: chunk.score, reverse=True)
     return results
+
+
+def retrieve_from_eval_doc(
+    query: str,
+    collection: Any,
+    encoder: Encoder,
+    doc_name: str,
+    top_k: int = DEFAULT_TOP_K,
+    min_score: float = DEFAULT_MIN_SCORE,
+) -> list[RetrievedChunk] | None:
+    ticker, fy = eval_doc_scope(doc_name)
+    return retrieve(
+        query,
+        collection,
+        encoder,
+        ticker=ticker,
+        fy=fy,
+        top_k=top_k,
+        min_score=min_score,
+        source_set=SOURCE_SET_EVAL,
+    )
 
 
 def open_collection(

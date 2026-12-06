@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import json
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -8,7 +10,9 @@ from src.rag.retriever import (
     DEFAULT_MIN_SCORE,
     RetrievedChunk,
     build_where,
+    eval_doc_scope,
     retrieve,
+    retrieve_from_eval_doc,
 )
 
 
@@ -179,3 +183,44 @@ def test_retrieve_embeds_query() -> None:
     encoder = FakeEncoder()
     retrieve("what is revenue", collection, encoder, ticker="AAPL")
     assert encoder.calls == [["what is revenue"]]
+
+
+@pytest.mark.parametrize(
+    ("doc_name", "expected"),
+    [
+        ("3M_2018_10K", ("MMM", "2018")),
+        ("3M_2023Q2_10Q", ("MMM", "2023Q2")),
+        ("AMCOR_2022_8K_dated-2022-07-01", ("AMCR", "2022-07-01")),
+        ("AES_2022_10K", ("AES", "2022")),
+    ],
+)
+def test_eval_doc_scope_matches_indexer_metadata(doc_name, expected) -> None:
+    assert eval_doc_scope(doc_name) == expected
+
+
+def test_retrieve_from_eval_doc_filters_to_the_filing() -> None:
+    response = make_response(["a"], [{}], [0.1])
+    collection = FakeCollection(response)
+    retrieve_from_eval_doc("q", collection, FakeEncoder(), "3M_2018_10K", top_k=2)
+    assert collection.query_kwargs is not None
+    assert collection.query_kwargs["where"] == {
+        "$and": [{"ticker": "MMM"}, {"fy": "2018"}, {"source_set": "eval"}]
+    }
+    assert collection.query_kwargs["n_results"] == 2
+
+
+def test_every_eval_question_scopes_to_exactly_one_indexed_filing() -> None:
+    root = Path(__file__).resolve().parents[1]
+    manifest = json.loads((root / "data" / "index_manifest.json").read_text())
+    eval_keys = [
+        (document["ticker"], document["fy"])
+        for document in manifest["documents"]
+        if document["source_set"] == "eval"
+    ]
+    assert len(eval_keys) == len(set(eval_keys))
+    questions = [
+        json.loads(line)
+        for line in (root / "data" / "financebench_eval.jsonl").read_text().splitlines()
+    ]
+    scopes = {eval_doc_scope(question["doc_name"]) for question in questions}
+    assert scopes <= set(eval_keys)
