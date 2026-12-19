@@ -56,10 +56,15 @@ def operand_value(operand: str) -> tuple[float, int]:
     return abs(float(text)), decimals
 
 
-def text_values(text: str) -> list[float]:
+def number_spans(text: str) -> list[tuple[float, int, int]]:
     return [
-        float(match.group(0).replace(",", "")) for match in _TEXT_NUMBER.finditer(text)
+        (float(match.group(0).replace(",", "")), match.start(), match.end())
+        for match in _TEXT_NUMBER.finditer(text)
     ]
+
+
+def text_values(text: str) -> list[float]:
+    return [value for value, _, _ in number_spans(text)]
 
 
 def is_weak_operand(operand: str) -> bool:
