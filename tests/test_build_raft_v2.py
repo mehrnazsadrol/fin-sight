@@ -6,9 +6,11 @@ from pathlib import Path
 import pytest
 
 from scripts.build_raft_v2 import (
+    LAYOUT_GOLD_ONLY,
     LAYOUT_SAME_FILING,
     LAYOUT_TWO_FILINGS,
     MAX_ROW_TOKENS,
+    SFT_MAX_ROW_TOKENS,
     SPECIAL_TOKEN_ALLOWANCE,
     ChunkStore,
     answers_agree,
@@ -31,12 +33,14 @@ from scripts.build_raft_v2 import (
     split_groups,
     split_rows,
 )
+from scripts.build_raft_v2 import main as build_main
 from src.prompt_template import (
     MAX_CHUNK_TOKENS,
     PROMPT_TEMPLATE_HASH,
     REFUSAL_TEXT,
     truncate_to_tokens,
 )
+from src.rag import chunker
 
 
 class WordTokenizer:
@@ -303,6 +307,67 @@ def test_build_record_emits_paired_rows_for_both_layouts(sec_dir: Path):
     assert layouts == {LAYOUT_SAME_FILING, LAYOUT_TWO_FILINGS}
 
 
+def test_build_record_gold_only_emits_one_grounded_doc(sec_dir: Path):
+    rows, reason = build_record(
+        RAW, LOCATION, store_for(sec_dir), TOKENIZER, 7, True, ALLOWED, True
+    )
+    assert reason == "ok"
+    assert len(rows) == 1
+    row = rows[0]
+    assert row["has_gold"]
+    assert row["layout"] == LAYOUT_GOLD_ONLY
+    assert row["doc_ids"] == ["AAL_2015_0001_0"]
+    assert row["gold_position"] == 1
+    assert "[doc_1]" in row["prompt"] and "[doc_2]" not in row["prompt"]
+    assert "[doc_1]" in row["answer"]
+
+
+def test_build_record_gold_only_needs_no_negatives(tmp_path: Path):
+    write_jsonl(
+        tmp_path / "chunks" / "AAL_2015_0001.jsonl",
+        [chunk("AAL_2015_0001_0", GOLD_TEXT, "AAL")],
+    )
+    store = store_for(tmp_path)
+    assert build_record(RAW, LOCATION, store, TOKENIZER, 7, True, set()) == (
+        [],
+        "no_hard_negatives",
+    )
+    rows, reason = build_record(RAW, LOCATION, store, TOKENIZER, 7, True, set(), True)
+    assert reason == "ok"
+    assert [row["doc_ids"] for row in rows] == [["AAL_2015_0001_0"]]
+
+
+def test_build_all_gold_only_has_no_refusal_rows(sec_dir: Path):
+    locations = load_locations(sec_dir, {"MMM"})
+    rows, reasons, _ = build_all(
+        [RAW], locations, store_for(sec_dir), TOKENIZER, 7, 0.5, gold_only=True
+    )
+    assert reasons == {"ok": 1}
+    assert [row["has_gold"] for row in rows] == [True]
+
+
+def test_main_gold_only_writes_sft_files(sec_dir: Path, tmp_path: Path, monkeypatch):
+    raw_path = tmp_path / "raw.json"
+    raw_path.write_text(json.dumps([RAW]))
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(
+        json.dumps({"documents": [{"ticker": "MMM", "source_set": "eval"}]})
+    )
+    out_dir = tmp_path / "out"
+    monkeypatch.setattr(chunker, "get_tokenizer", lambda: TOKENIZER)
+    args = ["--raw", str(raw_path), "--manifest", str(manifest)]
+    args += ["--sec-dir", str(sec_dir), "--out-dir", str(out_dir), "--gold-only"]
+    assert build_main(args) == 0
+    assert sorted(path.name for path in out_dir.iterdir()) == [
+        "sft_v2_stats.json",
+        "sft_v2_train.jsonl",
+        "sft_v2_val.jsonl",
+    ]
+    stats = json.loads((out_dir / "sft_v2_stats.json").read_text())
+    assert stats["n_refusal"] == 0
+    assert stats["doc_counts"] == {"1": 1}
+
+
 def test_build_record_target_is_grounded_in_the_prompt(sec_dir: Path):
     answerable = build(sec_dir, 7)[0][0]
     position = answerable["gold_position"]
@@ -396,3 +461,10 @@ def test_check_row_lengths_fails_when_the_target_would_be_cut():
     check_row_lengths({"total_tokens_max": limit})
     with pytest.raises(ValueError, match="target would be cut"):
         check_row_lengths({"total_tokens_max": limit + 1})
+
+
+def test_check_row_lengths_uses_the_sft_limit_when_given():
+    limit = SFT_MAX_ROW_TOKENS - SPECIAL_TOKEN_ALLOWANCE
+    check_row_lengths({"total_tokens_max": limit}, SFT_MAX_ROW_TOKENS)
+    with pytest.raises(ValueError, match="1024-token"):
+        check_row_lengths({"total_tokens_max": limit + 1}, SFT_MAX_ROW_TOKENS)

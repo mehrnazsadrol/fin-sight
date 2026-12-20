@@ -45,6 +45,7 @@ MAX_QUOTES = 3
 QUOTE_CONTEXT_CHARS = 90
 MAX_TARGET_TOKENS = 160
 MAX_ROW_TOKENS = 1536
+SFT_MAX_ROW_TOKENS = 1024
 SPECIAL_TOKEN_ALLOWANCE = 2
 DISTRACTOR_FILINGS = 15
 TOP_CANDIDATES = 8
@@ -52,6 +53,7 @@ SECTION_BONUS = 0.5
 FORM_TYPE = "10-K"
 LAYOUT_SAME_FILING = "same_filing"
 LAYOUT_TWO_FILINGS = "two_filings"
+LAYOUT_GOLD_ONLY = "gold_only"
 
 SYMBOLS = {"add": "+", "subtract": "-", "multiply": "*", "divide": "/", "exp": "^"}
 UNIT_PRESERVING_OPS = {"add", "subtract"}
@@ -507,6 +509,48 @@ def check_program(raw: Mapping[str, Any]) -> tuple[Any, str]:
     return value, "ok"
 
 
+def select_docs(
+    store: ChunkStore,
+    gold: Mapping[str, Any],
+    filing_chunks: Sequence[Mapping[str, Any]],
+    question: str,
+    operands: Sequence[str],
+    value: Any,
+    answer_text: str,
+    allowed_tickers: set[str],
+    rng: random.Random,
+) -> tuple[str, list[Mapping[str, Any]], list[Mapping[str, Any]]] | str:
+    layout = (
+        LAYOUT_SAME_FILING if rng.random() < SAME_FILING_SHARE else LAYOUT_TWO_FILINGS
+    )
+    section = str(gold["section"])
+    siblings = [chunk for chunk in filing_chunks if chunk["text"] != gold["text"]]
+    ranked = ranked_clean(
+        store,
+        siblings,
+        question,
+        section,
+        operands,
+        value,
+        answer_text,
+        TOP_CANDIDATES * N_DOCS,
+    )
+    if layout == LAYOUT_SAME_FILING:
+        negatives = sample_top(ranked, N_DOCS, rng)
+        if negatives is None:
+            return "no_hard_negatives"
+        return layout, [gold, *negatives[: N_DOCS - 1]], list(negatives)
+    negatives = sample_top(ranked, 2, rng)
+    if negatives is None:
+        return "no_hard_negatives"
+    pair = distractor_pair(
+        store, allowed_tickers, question, section, operands, value, answer_text, rng
+    )
+    if pair is None:
+        return "no_distractors"
+    return layout, [gold, negatives[0], *pair], [*negatives, *pair]
+
+
 def build_record(
     raw: Mapping[str, Any],
     location: Mapping[str, Any],
@@ -515,6 +559,7 @@ def build_record(
     seed: int,
     with_refusal: bool,
     allowed_distractor_tickers: set[str],
+    gold_only: bool = False,
 ) -> tuple[list[dict[str, Any]], str]:
     value, reason = check_program(raw)
     if reason != "ok":
@@ -544,45 +589,23 @@ def build_record(
         return [], "quote_not_substring"
     unit = inherited_unit(shown, operands, program)
     rng = random.Random(f"{seed}:{raw['id']}")
-    layout = (
-        LAYOUT_SAME_FILING if rng.random() < SAME_FILING_SHARE else LAYOUT_TWO_FILINGS
-    )
-    section = str(gold["section"])
-    siblings = [chunk for chunk in filing_chunks if chunk["text"] != gold["text"]]
-    ranked = ranked_clean(
-        store,
-        siblings,
-        question,
-        section,
-        operands,
-        value,
-        answer_text,
-        TOP_CANDIDATES * N_DOCS,
-    )
-    if layout == LAYOUT_SAME_FILING:
-        negatives = sample_top(ranked, N_DOCS, rng)
-        if negatives is None:
-            return [], "no_hard_negatives"
-        answerable_docs = [gold, *negatives[: N_DOCS - 1]]
-        refusal_docs = list(negatives)
+    if gold_only:
+        layout, answerable_docs, refusal_docs = LAYOUT_GOLD_ONLY, [gold], []
     else:
-        negatives = sample_top(ranked, 2, rng)
-        if negatives is None:
-            return [], "no_hard_negatives"
-        pair = distractor_pair(
+        picked = select_docs(
             store,
-            allowed_distractor_tickers - {ticker},
+            gold,
+            filing_chunks,
             question,
-            section,
             operands,
             value,
             answer_text,
+            allowed_distractor_tickers - {ticker},
             rng,
         )
-        if pair is None:
-            return [], "no_distractors"
-        answerable_docs = [gold, negatives[0], *pair]
-        refusal_docs = [*negatives, *pair]
+        if isinstance(picked, str):
+            return [], picked
+        layout, answerable_docs, refusal_docs = picked
 
     def target_for(position: int, doc_section: str) -> str:
         return build_target(
@@ -601,7 +624,7 @@ def build_record(
     if token_count(answerable["answer"], tokenizer) > MAX_TARGET_TOKENS:
         return [], "target_too_long"
     rows = [answerable]
-    if with_refusal:
+    if with_refusal and refusal_docs:
         rows.append(
             assemble_row(
                 f"{raw['id']}#refusal",
@@ -634,6 +657,7 @@ def build_all(
     seed: int = DEFAULT_SEED,
     refusal_fraction: float = REFUSAL_FRACTION,
     val_fraction: float = VAL_FRACTION,
+    gold_only: bool = False,
 ) -> tuple[list[dict[str, Any]], Counter[str], set[str]]:
     usable = sorted(
         (raw for raw in raw_records if raw["id"] in locations),
@@ -642,7 +666,11 @@ def build_all(
     row_counts = Counter(str(locations[raw["id"]]["ticker"]) for raw in usable)
     val_groups = split_groups(row_counts, seed, val_fraction)
     train_groups = set(row_counts) - val_groups
-    with_refusal = refusal_ids([raw["id"] for raw in usable], seed, refusal_fraction)
+    with_refusal = (
+        set()
+        if gold_only
+        else refusal_ids([raw["id"] for raw in usable], seed, refusal_fraction)
+    )
     rows: list[dict[str, Any]] = []
     reasons: Counter[str] = Counter()
     for raw in usable:
@@ -656,6 +684,7 @@ def build_all(
             seed,
             raw["id"] in with_refusal,
             allowed,
+            gold_only,
         )
         reasons[reason] += 1
         rows.extend(built)
@@ -725,12 +754,12 @@ def build_stats(
     }
 
 
-def check_row_lengths(stats: Mapping[str, Any]) -> None:
+def check_row_lengths(stats: Mapping[str, Any], limit: int = MAX_ROW_TOKENS) -> None:
     longest = stats["total_tokens_max"] + SPECIAL_TOKEN_ALLOWANCE
-    if longest > MAX_ROW_TOKENS:
+    if longest > limit:
         raise ValueError(
             f"longest row needs {longest} tokens with special tokens, over the "
-            f"{MAX_ROW_TOKENS}-token training sequence; the target would be cut"
+            f"{limit}-token training sequence; the target would be cut"
         )
 
 
@@ -771,6 +800,7 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--out-dir", default=DEFAULT_OUT_DIR)
     parser.add_argument("--seed", type=int, default=DEFAULT_SEED)
     parser.add_argument("--limit", type=int, default=None)
+    parser.add_argument("--gold-only", action="store_true")
     return parser.parse_args(argv)
 
 
@@ -793,19 +823,20 @@ def main(argv: Sequence[str] | None = None) -> int:
         sec_dir, lambda text: truncate_to_tokens(text, tokenizer), excluded
     )
     rows, reasons, val_groups = build_all(
-        raw_records, locations, store, tokenizer, args.seed
+        raw_records, locations, store, tokenizer, args.seed, gold_only=args.gold_only
     )
     train, val = split_rows(rows, val_groups)
     stats = build_stats(train, val, reasons, tokenizer, args.seed, excluded)
     if stats["eval_ticker_hits"]:
         raise ValueError(f"FinanceBench companies in rows: {stats['eval_ticker_hits']}")
-    check_row_lengths(stats)
-    write_jsonl(out_dir / "raft_v2_train.jsonl", train)
-    write_jsonl(out_dir / "raft_v2_val.jsonl", val)
-    (out_dir / "raft_v2_stats.json").write_text(
+    check_row_lengths(stats, SFT_MAX_ROW_TOKENS if args.gold_only else MAX_ROW_TOKENS)
+    prefix = "sft_v2" if args.gold_only else "raft_v2"
+    write_jsonl(out_dir / f"{prefix}_train.jsonl", train)
+    write_jsonl(out_dir / f"{prefix}_val.jsonl", val)
+    (out_dir / f"{prefix}_stats.json").write_text(
         json.dumps(stats, indent=2, sort_keys=True) + "\n"
     )
-    logger.info("RAFT v2: %s", json.dumps(stats, sort_keys=True))
+    logger.info("%s: %s", prefix, json.dumps(stats, sort_keys=True))
     return 0
 
 
