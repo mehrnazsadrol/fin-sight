@@ -244,7 +244,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     output = sec_dir / "gold_locations.jsonl"
     output.write_text(
-        "".join(json.dumps(row, sort_keys=True) + "\n" for row in results)
+        "".join(
+            json.dumps({**row, "chunk_cap": args.chunk_cap}, sort_keys=True) + "\n"
+            for row in results
+        )
     )
     counts = Counter(row["status"] for row in results)
     (sec_dir / "gold_locations_summary.json").write_text(

@@ -6,6 +6,7 @@ from pathlib import Path
 
 import requests
 
+from scripts import locate_finqa_gold
 from scripts.fetch_finqa_filings import (
     candidate_filings,
     eval_tickers,
@@ -284,6 +285,25 @@ def test_locate_all_reads_chunks_per_filing_key(tmp_path: Path):
     assert rows[0]["status"] == "ok"
     cut_rows = locate_all(records, tmp_path, {("AAL", 2014)}, first_words(10))
     assert cut_rows[0]["status"] == "cut_by_cap"
+
+
+def test_main_stamps_the_chunk_cap_on_every_location(tmp_path: Path, monkeypatch):
+    write_jsonl(
+        tmp_path / "chunks" / "AAL_2014_0001151.jsonl", [chunk("gold", GOLD_TEXT)]
+    )
+    (tmp_path / "fetch_report.json").write_text(
+        json.dumps({"complete": True, "keys": [{"ticker": "AAL", "year": 2014}]})
+    )
+    raw_path = tmp_path / "raw.json"
+    raw_path.write_text(json.dumps([RAW, {**RAW, "id": "AAL/2014/page_19.pdf-1"}]))
+    monkeypatch.setattr(locate_finqa_gold, "cap_renderer", first_words)
+    args = ["--raw", str(raw_path), "--sec-dir", str(tmp_path), "--chunk-cap", "240"]
+    assert locate_finqa_gold.main(args) == 0
+    rows = locate_finqa_gold.read_jsonl(tmp_path / "gold_locations.jsonl")
+    assert len(rows) == 2
+    assert all(row["chunk_cap"] == 240 for row in rows)
+    summary = json.loads((tmp_path / "gold_locations_summary.json").read_text())
+    assert summary["chunk_cap"] == 240
 
 
 def test_filing_chunks_tags_every_chunk_with_the_filing(tmp_path: Path):

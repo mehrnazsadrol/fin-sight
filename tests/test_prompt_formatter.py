@@ -197,8 +197,8 @@ def test_format_hash_is_stable_and_covers_the_template() -> None:
     assert PROMPT_VERSION == "raft-v1"
 
 
-def test_prompt_template_hash_is_unchanged_by_this_ticket() -> None:
-    assert PROMPT_TEMPLATE_HASH == "d0cc854f6135"
+def test_prompt_template_hash_is_pinned() -> None:
+    assert PROMPT_TEMPLATE_HASH == "b15212f4d8d1"
 
 
 def test_formatter_output_matches_training_prompt_shape() -> None:

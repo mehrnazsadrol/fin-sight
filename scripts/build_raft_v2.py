@@ -21,7 +21,13 @@ from scripts.locate_finqa_gold import (
 )
 from src.eval.numeric_scorer import extract_numbers, numeric_correct, numeric_match
 from src.eval.retrieval_metrics import overlap_coefficient, token_set
-from src.prompt_template import REFUSAL_TEXT, format_prompt, truncate_to_tokens
+from src.prompt_template import (
+    MAX_CHUNK_TOKENS,
+    PROMPT_TEMPLATE_HASH,
+    REFUSAL_TEXT,
+    format_prompt,
+    truncate_to_tokens,
+)
 from src.utils.seed import DEFAULT_SEED, set_seed
 
 logger = logging.getLogger(__name__)
@@ -38,6 +44,8 @@ ANSWER_TOLERANCE = 0.01
 MAX_QUOTES = 3
 QUOTE_CONTEXT_CHARS = 90
 MAX_TARGET_TOKENS = 160
+MAX_ROW_TOKENS = 1536
+SPECIAL_TOKEN_ALLOWANCE = 2
 DISTRACTOR_FILINGS = 15
 TOP_CANDIDATES = 8
 SECTION_BONUS = 0.5
@@ -709,9 +717,21 @@ def build_stats(
         "doc_counts": dict(Counter(len(row["doc_ids"]) for row in rows)),
         "prompt_tokens_p95": percentile(prompt_tokens, 0.95),
         "total_tokens_p95": percentile(total_tokens, 0.95),
+        "total_tokens_p99": percentile(total_tokens, 0.99),
         "total_tokens_max": max(total_tokens) if total_tokens else 0,
+        "chunk_cap": MAX_CHUNK_TOKENS,
+        "prompt_template_hash": PROMPT_TEMPLATE_HASH,
         "answer_tokens_p95": percentile(answer_tokens, 0.95),
     }
+
+
+def check_row_lengths(stats: Mapping[str, Any]) -> None:
+    longest = stats["total_tokens_max"] + SPECIAL_TOKEN_ALLOWANCE
+    if longest > MAX_ROW_TOKENS:
+        raise ValueError(
+            f"longest row needs {longest} tokens with special tokens, over the "
+            f"{MAX_ROW_TOKENS}-token training sequence; the target would be cut"
+        )
 
 
 def write_jsonl(path: Path, rows: Iterable[Mapping[str, Any]]) -> None:
@@ -729,6 +749,12 @@ def load_locations(
     excluded = excluded_tickers or set()
     locations = {}
     for row in read_jsonl(sec_dir / "gold_locations.jsonl"):
+        if row.get("chunk_cap") != MAX_CHUNK_TOKENS:
+            raise ValueError(
+                f"gold location {row['id']} has chunk_cap {row.get('chunk_cap')}, "
+                f"but the prompt renders {MAX_CHUNK_TOKENS} tokens per chunk; "
+                "re-run scripts/locate_finqa_gold.py"
+            )
         if row.get("status") != "ok" or finqa_key(row["id"]) is None:
             continue
         if str(row["ticker"]).upper() in excluded:
@@ -773,6 +799,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     stats = build_stats(train, val, reasons, tokenizer, args.seed, excluded)
     if stats["eval_ticker_hits"]:
         raise ValueError(f"FinanceBench companies in rows: {stats['eval_ticker_hits']}")
+    check_row_lengths(stats)
     write_jsonl(out_dir / "raft_v2_train.jsonl", train)
     write_jsonl(out_dir / "raft_v2_val.jsonl", val)
     (out_dir / "raft_v2_stats.json").write_text(

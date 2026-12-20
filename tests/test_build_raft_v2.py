@@ -8,12 +8,15 @@ import pytest
 from scripts.build_raft_v2 import (
     LAYOUT_SAME_FILING,
     LAYOUT_TWO_FILINGS,
+    MAX_ROW_TOKENS,
+    SPECIAL_TOKEN_ALLOWANCE,
     ChunkStore,
     answers_agree,
     build_all,
     build_record,
     build_stats,
     check_program,
+    check_row_lengths,
     constant_value,
     display_answer,
     evaluate_program,
@@ -28,7 +31,12 @@ from scripts.build_raft_v2 import (
     split_groups,
     split_rows,
 )
-from src.prompt_template import REFUSAL_TEXT, truncate_to_tokens
+from src.prompt_template import (
+    MAX_CHUNK_TOKENS,
+    PROMPT_TEMPLATE_HASH,
+    REFUSAL_TEXT,
+    truncate_to_tokens,
+)
 
 
 class WordTokenizer:
@@ -120,9 +128,12 @@ def sec_dir(tmp_path: Path) -> Path:
     write_jsonl(
         tmp_path / "gold_locations.jsonl",
         [
-            LOCATION,
-            {"id": "X/2015/p-1", "status": "no_chunk", "ticker": "X"},
-            {"id": "MMM/2015/p-1", "status": "ok", "ticker": "MMM"},
+            {**row, "chunk_cap": MAX_CHUNK_TOKENS}
+            for row in [
+                LOCATION,
+                {"id": "X/2015/p-1", "status": "no_chunk", "ticker": "X"},
+                {"id": "MMM/2015/p-1", "status": "ok", "ticker": "MMM"},
+            ]
         ],
     )
     return tmp_path
@@ -252,6 +263,16 @@ def test_load_locations_keeps_ok_rows_outside_financebench(sec_dir: Path):
     assert list(load_locations(sec_dir, {"MMM"})) == [RAW["id"]]
 
 
+@pytest.mark.parametrize("cap", [180, None])
+def test_load_locations_rejects_locations_from_another_cap(sec_dir: Path, cap):
+    row = {**LOCATION}
+    if cap is not None:
+        row["chunk_cap"] = cap
+    write_jsonl(sec_dir / "gold_locations.jsonl", [row])
+    with pytest.raises(ValueError, match="chunk_cap"):
+        load_locations(sec_dir)
+
+
 def test_chunk_store_drops_excluded_companies(sec_dir: Path):
     names = {path.name for path in store_for(sec_dir).paths}
     assert "MMM_2015_0007.jsonl" not in names
@@ -361,3 +382,17 @@ def test_build_stats_flags_financebench_and_shared_tickers(sec_dir: Path):
     assert stats["refusal_fraction"] == 0.5
     assert stats["n_tickers_in_both_splits"] >= 1
     assert set(stats["layouts_by_split"]) == {"train", "val"}
+    assert stats["chunk_cap"] == MAX_CHUNK_TOKENS
+    assert stats["prompt_template_hash"] == PROMPT_TEMPLATE_HASH
+    assert (
+        stats["total_tokens_p95"]
+        <= stats["total_tokens_p99"]
+        <= stats["total_tokens_max"]
+    )
+
+
+def test_check_row_lengths_fails_when_the_target_would_be_cut():
+    limit = MAX_ROW_TOKENS - SPECIAL_TOKEN_ALLOWANCE
+    check_row_lengths({"total_tokens_max": limit})
+    with pytest.raises(ValueError, match="target would be cut"):
+        check_row_lengths({"total_tokens_max": limit + 1})

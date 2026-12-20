@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import hashlib
 import re
 
+from src import prompt_template
 from src.prompt_template import (
     MAX_CHUNK_TOKENS,
     NO_CONTEXT_SYSTEM_INSTRUCTION,
@@ -97,5 +99,22 @@ def test_no_context_prompt_valid() -> None:
 
 
 def test_version_and_hash_exported() -> None:
-    assert PROMPT_TEMPLATE_VERSION == "v1"
+    assert PROMPT_TEMPLATE_VERSION == "v2"
+    assert MAX_CHUNK_TOKENS == 240
     assert re.fullmatch(r"[0-9a-f]{12}", PROMPT_TEMPLATE_HASH)
+
+
+def test_hash_covers_chunk_cap() -> None:
+    parts = [
+        PROMPT_TEMPLATE_VERSION,
+        SYSTEM_INSTRUCTION,
+        NO_CONTEXT_SYSTEM_INSTRUCTION,
+        prompt_template._DOC_HEADER,
+        prompt_template._PROMPT_STRUCTURE,
+    ]
+
+    def digest(items: list[str]) -> str:
+        return hashlib.sha256("\x1e".join(items).encode()).hexdigest()[:12]
+
+    assert PROMPT_TEMPLATE_HASH == digest([*parts, str(MAX_CHUNK_TOKENS)])
+    assert PROMPT_TEMPLATE_HASH != digest([*parts, "180"])

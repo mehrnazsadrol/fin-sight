@@ -9,6 +9,7 @@ from tokenizers.pre_tokenizers import WhitespaceSplit
 from transformers import GPT2Config, GPT2LMHeadModel, PreTrainedTokenizerFast
 
 from src.eval.harness import ChromaRetriever, EvalHarness, validate_record
+from src.prompt_template import PROMPT_TEMPLATE_HASH
 from src.rag.retriever import RetrievedChunk
 from src.utils.seed import set_seed
 
@@ -106,7 +107,8 @@ def test_no_rag_records_and_files(tmp_path):
     meta = json.loads((run_dir / "run_meta.json").read_text())
     assert meta["use_rag"] is False
     assert meta["num_questions"] == 2
-    assert meta["prompt_template_version"] == "v1"
+    assert meta["prompt_template_version"] == "v2"
+    assert meta["prompt_template_hash"] == PROMPT_TEMPLATE_HASH
     assert len(meta["questions_sha256"]) == 64
 
 

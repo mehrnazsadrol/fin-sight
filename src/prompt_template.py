@@ -3,8 +3,8 @@ from __future__ import annotations
 import hashlib
 from typing import Any, Mapping, Sequence
 
-PROMPT_TEMPLATE_VERSION = "v1"
-MAX_CHUNK_TOKENS = 180
+PROMPT_TEMPLATE_VERSION = "v2"
+MAX_CHUNK_TOKENS = 240
 
 REFUSAL_TEXT = "This isn't covered in the provided documents."
 
@@ -32,6 +32,7 @@ PROMPT_TEMPLATE_HASH = hashlib.sha256(
             NO_CONTEXT_SYSTEM_INSTRUCTION,
             _DOC_HEADER,
             _PROMPT_STRUCTURE,
+            str(MAX_CHUNK_TOKENS),
         ]
     ).encode()
 ).hexdigest()[:12]
